@@ -1,0 +1,17 @@
+package com.foodrescue.model.role;
+
+import com.foodrescue.model.org.EnterpriseType;
+import com.foodrescue.ui.PlaceholderPanel;
+import javax.swing.JPanel;
+
+/** System Administrator. TODO(owner): replace PlaceholderPanel with the real work area panel. */
+public class SystemAdminRole extends Role {
+    public SystemAdminRole() {
+        super("System Administrator", Role.Scope.SYSTEM, null, true);
+    }
+
+    @Override
+    public JPanel createWorkArea(WorkAreaContext context) {
+        return new PlaceholderPanel(getName(), context);
+    }
+}
