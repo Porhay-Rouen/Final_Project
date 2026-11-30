@@ -1,3 +1,7 @@
+/**
+ *
+ * @author porhay
+ */
 package com.foodrescue.ui;
 
 import com.foodrescue.model.role.WorkAreaContext;
