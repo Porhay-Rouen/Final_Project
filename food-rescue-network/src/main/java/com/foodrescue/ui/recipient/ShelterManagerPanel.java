@@ -5,21 +5,16 @@
 package com.foodrescue.ui.recipient;
 
 import com.foodrescue.model.role.WorkAreaContext;
-import com.foodrescue.ui.PlaceholderPanel;
-/**
- *
- * @author muykhim
- */
+
 /** Work area of the Shelter Manager: a left menu and one screen per menu item. */
 public class ShelterManagerPanel extends MenuShellPanel {
 
     public ShelterManagerPanel(WorkAreaContext context) {
         addScreen("Dashboard", new ManagerDashboardPanel(context));
         addScreen("Shelter Inventory", new ShelterInventoryPanel(context));
-        // Temporary placeholders: each one is replaced when its screen is built.
         addScreen("New Food Request", new NewFoodRequestPanel(context));
         addScreen("My Requests", new MyRequestsPanel(context));
-        addScreen("Food Transfers", new PlaceholderPanel("Food Transfers", context));
+        addScreen("Food Transfers", new TransfersPanel(context));
         showScreen("Dashboard");
     }
 }

@@ -21,6 +21,11 @@ import javax.swing.table.DefaultTableCellRenderer;
 import javax.swing.table.DefaultTableModel;
 import javax.swing.table.JTableHeader;
 import javax.swing.JButton;
+import java.awt.BorderLayout;
+import java.awt.Dimension;
+import javax.swing.Box;
+import javax.swing.JComponent;
+import javax.swing.JScrollPane;
 
 /**
  *
@@ -118,6 +123,48 @@ public final class UiKit {
         button.setBackground(Theme.RED);
         button.setForeground(Color.WHITE);
         button.setFocusPainted(false);
+    }
+        /** Turns a button on or off. A disabled button turns light grey so it is clearly not clickable. */
+    public static void enableAction(JButton button, boolean enabled, Color activeColor) {
+        button.setEnabled(enabled);
+        button.setBackground(enabled ? activeColor : new Color(0xE4E6DF));
+        button.setForeground(enabled ? Color.WHITE : new Color(0x5A646E));
+    }
+
+    /** A table inside a scroll pane with a white background and a thin border. */
+    public static JScrollPane scroll(JTable table) {
+        JScrollPane scroll = new JScrollPane(table);
+        scroll.getViewport().setBackground(Color.WHITE);
+        scroll.setBorder(new LineBorder(Theme.BORDER));
+        return scroll;
+    }
+
+    /** A white card with a bold title, some content and an optional line at the bottom. */
+    public static JPanel card(String title, JComponent content, JComponent footer) {
+        JPanel card = new JPanel(new BorderLayout(0, 8));
+        styleCard(card);
+        JLabel label = new JLabel(title);
+        label.setFont(Theme.BODY.deriveFont(Font.BOLD, 14f));
+        label.setForeground(Theme.INK);
+        card.add(label, BorderLayout.NORTH);
+        card.add(content, BorderLayout.CENTER);
+        if (footer != null) card.add(footer, BorderLayout.SOUTH);
+        return card;
+    }
+
+    /** Adds a bold label and an input (full width, left aligned) to a form that uses a vertical BoxLayout. */
+    public static void addField(JPanel form, String label, JComponent input) {
+        JLabel l = new JLabel(label);
+        l.setFont(Theme.BODY.deriveFont(Font.BOLD, 13f));
+        l.setForeground(Theme.INK);
+        l.setAlignmentX(Component.LEFT_ALIGNMENT);
+        input.setFont(Theme.BODY);
+        input.setAlignmentX(Component.LEFT_ALIGNMENT);
+        input.setMaximumSize(new Dimension(Integer.MAX_VALUE, input.getPreferredSize().height));
+        form.add(l);
+        form.add(Box.createVerticalStrut(4));
+        form.add(input);
+        form.add(Box.createVerticalStrut(12));
     }
 
     /** Message line under a form. A single space keeps the line's height when there is no message. */
