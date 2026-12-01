@@ -20,6 +20,7 @@ import javax.swing.border.LineBorder;
 import javax.swing.table.DefaultTableCellRenderer;
 import javax.swing.table.DefaultTableModel;
 import javax.swing.table.JTableHeader;
+import javax.swing.JButton;
 
 /**
  *
@@ -102,6 +103,35 @@ public final class UiKit {
             };
         }
     }
+    
+        /** Green main-action button (Submit, Approve, Confirm). */
+    public static void stylePrimary(JButton button) {
+        button.setFont(Theme.BODY);
+        button.setBackground(Theme.GREEN);
+        button.setForeground(Color.WHITE);
+        button.setFocusPainted(false);
+    }
+
+    /** Red button for destructive actions (Reject). */
+    public static void styleDanger(JButton button) {
+        button.setFont(Theme.BODY);
+        button.setBackground(Theme.RED);
+        button.setForeground(Color.WHITE);
+        button.setFocusPainted(false);
+    }
+
+    /** Message line under a form. A single space keeps the line's height when there is no message. */
+    public static void showError(JLabel label, String text) {
+        label.setForeground(Theme.RED);
+        label.setText(text);
+    }
+
+    public static void showSuccess(JLabel label, String text) {
+        label.setForeground(Theme.GREEN);
+        label.setText(text);
+    }
+
+    public static void clearMessage(JLabel label) { label.setText(" "); }
 }
 
 

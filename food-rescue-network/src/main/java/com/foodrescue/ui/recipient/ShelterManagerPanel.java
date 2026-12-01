@@ -17,7 +17,7 @@ public class ShelterManagerPanel extends MenuShellPanel {
         addScreen("Dashboard", new ManagerDashboardPanel(context));
         addScreen("Shelter Inventory", new ShelterInventoryPanel(context));
         // Temporary placeholders: each one is replaced when its screen is built.
-        addScreen("New Food Request", new PlaceholderPanel("New Food Request", context));
+        addScreen("New Food Request", new NewFoodRequestPanel(context));
         addScreen("My Requests", new PlaceholderPanel("My Requests", context));
         addScreen("Food Transfers", new PlaceholderPanel("Food Transfers", context));
         showScreen("Dashboard");
