@@ -4,17 +4,22 @@
  */
 package com.foodrescue.ui.supplier.restaurant;
 
+import com.foodrescue.model.role.WorkAreaContext;
+
 /**
  *
  * @author lucas
  */
 public class RestaurantManagerPanel extends javax.swing.JPanel {
+    
+    private final WorkAreaContext context;
 
     /**
      * Creates new form RestaurantManagerPanel
      */
-    public RestaurantManagerPanel() {
+    public RestaurantManagerPanel(WorkAreaContext context) {
         initComponents();
+        this.context = context;
     }
 
     /**
