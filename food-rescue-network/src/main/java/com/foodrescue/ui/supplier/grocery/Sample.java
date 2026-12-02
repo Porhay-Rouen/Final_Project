@@ -2,11 +2,11 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
  * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JPanel.java to edit this template
  */
-package com.foodrescue.ui.supplier;
+package com.foodrescue.ui.supplier.grocery;
 
 /**
  *
- * @author macbookpro
+ * @author lucas
  */
 public class Sample extends javax.swing.JPanel {
 
