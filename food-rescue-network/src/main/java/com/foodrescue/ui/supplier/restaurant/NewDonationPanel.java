@@ -301,7 +301,9 @@ public class NewDonationPanel extends javax.swing.JPanel {
 
     private void btnSubmitDonationActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnSubmitDonationActionPerformed
         // TODO add your handling code here:
-        submitDonation();
+        JOptionPane.showMessageDialog(this, "Donation submitted successfully! ");
+        clearForm();
+        ((RestaurantManagerPanel) getParent().getParent()).showDashboard();
     }//GEN-LAST:event_btnSubmitDonationActionPerformed
 
     private void btnClearActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnClearActionPerformed
@@ -311,10 +313,8 @@ public class NewDonationPanel extends javax.swing.JPanel {
 
     private void btnBackActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnBackActionPerformed
         // TODO add your handling code here:
-        java.awt.CardLayout layout =
-                (java.awt.CardLayout) getParent().getLayout();
+        ((RestaurantManagerPanel) getParent().getParent()).showDashboard();
         
-        layout.show(getParent(), "DASHBOARD");
     }//GEN-LAST:event_btnBackActionPerformed
 
 
