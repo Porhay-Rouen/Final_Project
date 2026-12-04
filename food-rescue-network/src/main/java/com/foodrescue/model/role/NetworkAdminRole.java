@@ -12,6 +12,6 @@ public class NetworkAdminRole extends Role {
 
     @Override
     public JPanel createWorkArea(WorkAreaContext context) {
-        return new PlaceholderPanel(getName(), context);
+        return new com.foodrescue.ui.admin.AdminPanel(context);
     }
 }
