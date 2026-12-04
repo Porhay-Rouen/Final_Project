@@ -5,7 +5,11 @@
 package com.foodrescue.ui.supplier.restaurant;
 
 import com.foodrescue.model.role.WorkAreaContext;
+import com.foodrescue.model.request.DonationCollectionRequest;
+import com.foodrescue.model.request.RequestStatus;
 import java.awt.CardLayout;
+import java.util.List;
+
  
 
 /**
@@ -16,6 +20,7 @@ public class RestaurantManagerPanel extends javax.swing.JPanel {
     
     private final WorkAreaContext context;
     private CardLayout cardLayout;
+    private DonationHistoryPanel donationHistoryPanel;
 
     /**
      * Creates new form RestaurantManagerPanel
@@ -30,8 +35,30 @@ public class RestaurantManagerPanel extends javax.swing.JPanel {
         mainWorkArea.remove(dashboardPanel);
         mainWorkArea.add(dashboardPanel, "DASHBOARD");
         mainWorkArea.add(new NewDonationPanel(context), "DONATION");
+        donationHistoryPanel = new DonationHistoryPanel(context);
+        mainWorkArea.add(donationHistoryPanel, "HISTORY");  
         
+        refreshDashboard();
         cardLayout.show(mainWorkArea, "DASHBOARD");
+    }
+    
+    private void refreshDashboard() {
+        List<DonationCollectionRequest> requests = context.organization()
+                .getWorkQueue()
+                .getByType(DonationCollectionRequest.class);
+        
+        long pending = requests.stream()
+                .filter(r -> r.getStatus() == RequestStatus.SUBMITTED)
+                .count();
+        
+        long collected = requests.stream()
+                .filter(r -> r.getStatus() == RequestStatus.COMPLETED)
+                .count();
+        
+        lblPendingAmount.setText(String.valueOf(pending));
+        lblTotalDonationsAmount.setText(String.valueOf(requests.size()));
+        lblCollectedAmount.setText(String.valueOf(collected));
+        
     }
 
     /**
@@ -199,6 +226,11 @@ public class RestaurantManagerPanel extends javax.swing.JPanel {
         btnDonationHistory.setFont(new java.awt.Font("SansSerif", 1, 14)); // NOI18N
         btnDonationHistory.setForeground(new java.awt.Color(255, 255, 255));
         btnDonationHistory.setText("View Donation History");
+        btnDonationHistory.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnDonationHistoryActionPerformed(evt);
+            }
+        });
 
         javax.swing.GroupLayout dashboardPanelLayout = new javax.swing.GroupLayout(dashboardPanel);
         dashboardPanel.setLayout(dashboardPanelLayout);
@@ -227,9 +259,8 @@ public class RestaurantManagerPanel extends javax.swing.JPanel {
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addGroup(dashboardPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
                     .addComponent(collectedCard, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                    .addGroup(dashboardPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                        .addComponent(totalDonationsCard, javax.swing.GroupLayout.PREFERRED_SIZE, 88, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addComponent(pendingCard, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)))
+                    .addComponent(totalDonationsCard, javax.swing.GroupLayout.PREFERRED_SIZE, 88, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(pendingCard, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
                 .addGap(18, 18, 18)
                 .addGroup(dashboardPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(btnNewDonation, javax.swing.GroupLayout.PREFERRED_SIZE, 53, javax.swing.GroupLayout.PREFERRED_SIZE)
@@ -272,6 +303,13 @@ public class RestaurantManagerPanel extends javax.swing.JPanel {
         // TODO add your handling code here:
         cardLayout.show(mainWorkArea, "DONATION");
     }//GEN-LAST:event_btnNewDonationActionPerformed
+
+    private void btnDonationHistoryActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnDonationHistoryActionPerformed
+        // TODO add your handling code here:
+        donationHistoryPanel.refreshHistory();
+        cardLayout.show(mainWorkArea, "HISTORY");
+
+    }//GEN-LAST:event_btnDonationHistoryActionPerformed
 
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
