@@ -12,6 +12,6 @@ public class InventoryManagerRole extends Role {
 
     @Override
     public JPanel createWorkArea(WorkAreaContext context) {
-        return new PlaceholderPanel(getName(), context);
+        return new com.foodrescue.ui.bank.InventoryManagerPanel(context);
     }
 }
