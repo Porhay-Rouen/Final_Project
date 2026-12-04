@@ -31,6 +31,31 @@ public class DonationHistoryPanel extends javax.swing.JPanel {
     }
     
     private void loadDonationHistory() {
+        DefaultTableModel model = (DefaultTableModel) tblDonationHistory.getModel();
+        model.setRowCount(0);
+
+        List<DonationCollectionRequest> requests = context.organization()
+            .getWorkQueue()
+            .getByType(DonationCollectionRequest.class);
+
+        for (DonationCollectionRequest request : requests) {
+            Donation donation = request.getDonation();
+
+            for (FoodItem item : donation.getItems()) {
+                model.addRow(new Object[]{
+                   donation.getId(),
+                   item.getName(),
+                   item.getQuantity(),
+                   item.getUnit(),
+                   item.getExpirationDate(),
+                   request.getStatus()
+                });
+            }
+        }
+    }
+    
+    public void refreshHistory() {
+        loadDonationHistory();
     }
 
     /**
