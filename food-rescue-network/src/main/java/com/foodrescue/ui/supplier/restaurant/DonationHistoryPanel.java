@@ -9,6 +9,7 @@ import com.foodrescue.model.food.Donation;
 import com.foodrescue.model.food.FoodItem;
 import com.foodrescue.model.request.DonationCollectionRequest;
 import java.util.List;
+import java.util.Comparator;
 import javax.swing.table.DefaultTableModel;
 
 
@@ -36,7 +37,10 @@ public class DonationHistoryPanel extends javax.swing.JPanel {
 
         List<DonationCollectionRequest> requests = context.organization()
             .getWorkQueue()
-            .getByType(DonationCollectionRequest.class);
+            .getByType(DonationCollectionRequest.class)
+            .stream()
+            .sorted(Comparator.comparing(DonationCollectionRequest::getCreatedAt).reversed())
+            .toList();
 
         for (DonationCollectionRequest request : requests) {
             Donation donation = request.getDonation();
@@ -44,6 +48,7 @@ public class DonationHistoryPanel extends javax.swing.JPanel {
             for (FoodItem item : donation.getItems()) {
                 model.addRow(new Object[]{
                    donation.getId(),
+                   donation.getCreatedDate(),
                    item.getName(),
                    item.getQuantity(),
                    item.getUnit(),
@@ -69,24 +74,37 @@ public class DonationHistoryPanel extends javax.swing.JPanel {
 
         scrollDonationHistory = new javax.swing.JScrollPane();
         tblDonationHistory = new javax.swing.JTable();
+        btnBack = new javax.swing.JButton();
 
         setBackground(new java.awt.Color(245, 246, 241));
 
         tblDonationHistory.setFont(new java.awt.Font("SansSerif", 1, 14)); // NOI18N
         tblDonationHistory.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
-                {null, null, null, null, null, null},
-                {null, null, null, null, null, null},
-                {null, null, null, null, null, null},
-                {null, null, null, null, null, null}
+                {null, null, null, null, null, null, null},
+                {null, null, null, null, null, null, null},
+                {null, null, null, null, null, null, null},
+                {null, null, null, null, null, null, null}
             },
             new String [] {
-                "Donation ID", "Food Item", "Quantity", "Unit", "Expiration Date", "Status"
+                "Donation ID", "Submitted Date", "Food Item", "Quantity", "Unit", "Expiration Date", "Status"
             }
         ));
         tblDonationHistory.setSelectionBackground(new java.awt.Color(47, 125, 91));
         tblDonationHistory.setSelectionForeground(new java.awt.Color(255, 255, 255));
         scrollDonationHistory.setViewportView(tblDonationHistory);
+
+        btnBack.setBackground(new java.awt.Color(27, 39, 51));
+        btnBack.setFont(new java.awt.Font("SansSerif", 1, 14)); // NOI18N
+        btnBack.setForeground(new java.awt.Color(255, 255, 255));
+        btnBack.setText("Back");
+        btnBack.setBorder(javax.swing.BorderFactory.createEmptyBorder(8, 16, 8, 16));
+        btnBack.setFocusable(false);
+        btnBack.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnBackActionPerformed(evt);
+            }
+        });
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(this);
         this.setLayout(layout);
@@ -94,7 +112,11 @@ public class DonationHistoryPanel extends javax.swing.JPanel {
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(layout.createSequentialGroup()
                 .addContainerGap()
-                .addComponent(scrollDonationHistory, javax.swing.GroupLayout.DEFAULT_SIZE, 1088, Short.MAX_VALUE)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(scrollDonationHistory, javax.swing.GroupLayout.DEFAULT_SIZE, 1088, Short.MAX_VALUE)
+                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
+                        .addGap(0, 0, Short.MAX_VALUE)
+                        .addComponent(btnBack, javax.swing.GroupLayout.PREFERRED_SIZE, 144, javax.swing.GroupLayout.PREFERRED_SIZE)))
                 .addContainerGap())
         );
         layout.setVerticalGroup(
@@ -102,12 +124,19 @@ public class DonationHistoryPanel extends javax.swing.JPanel {
             .addGroup(layout.createSequentialGroup()
                 .addGap(84, 84, 84)
                 .addComponent(scrollDonationHistory, javax.swing.GroupLayout.PREFERRED_SIZE, 441, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap(95, Short.MAX_VALUE))
+                .addGap(28, 28, 28)
+                .addComponent(btnBack, javax.swing.GroupLayout.PREFERRED_SIZE, 36, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addContainerGap(31, Short.MAX_VALUE))
         );
     }// </editor-fold>//GEN-END:initComponents
 
+    private void btnBackActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnBackActionPerformed
+        ((RestaurantManagerPanel) getParent().getParent()).showDashboard();
+    }//GEN-LAST:event_btnBackActionPerformed
+
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JButton btnBack;
     private javax.swing.JScrollPane scrollDonationHistory;
     private javax.swing.JTable tblDonationHistory;
     // End of variables declaration//GEN-END:variables
