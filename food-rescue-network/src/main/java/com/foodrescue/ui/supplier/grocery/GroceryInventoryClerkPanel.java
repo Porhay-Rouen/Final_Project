@@ -17,6 +17,7 @@ public class GroceryInventoryClerkPanel extends javax.swing.JPanel {
     
     private CardLayout cardLayout;
     private final WorkAreaContext context;
+    private AddStockPanel addStockPanel;
 
     /**
      * Creates new form GroceryInventoryClerkPanel
@@ -32,6 +33,8 @@ public class GroceryInventoryClerkPanel extends javax.swing.JPanel {
         
         mainWorkArea.remove(dashboardPanel);
         mainWorkArea.add(dashboardPanel, "DASHBOARD");
+        addStockPanel = new AddStockPanel(context);
+        mainWorkArea.add(addStockPanel, "ADD_STOCK");
         
         cardLayout.show(mainWorkArea, "DASHBOARD");
         
@@ -56,6 +59,11 @@ public class GroceryInventoryClerkPanel extends javax.swing.JPanel {
             });
         }
         
+    }
+    
+    public void showDashBoard() {
+        loadInventory();
+        cardLayout.show(mainWorkArea, "DASHBOARD");
     }
 
     /**
@@ -131,6 +139,11 @@ public class GroceryInventoryClerkPanel extends javax.swing.JPanel {
         btnAddStock.setFont(new java.awt.Font("SansSerif", 1, 14)); // NOI18N
         btnAddStock.setForeground(new java.awt.Color(255, 255, 255));
         btnAddStock.setText("Add Stock");
+        btnAddStock.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnAddStockActionPerformed(evt);
+            }
+        });
 
         btnRemoveStock.setBackground(new java.awt.Color(27, 39, 51));
         btnRemoveStock.setFont(new java.awt.Font("SansSerif", 1, 14)); // NOI18N
@@ -201,6 +214,13 @@ public class GroceryInventoryClerkPanel extends javax.swing.JPanel {
                 .addComponent(mainWorkArea, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
     }// </editor-fold>//GEN-END:initComponents
+
+    private void btnAddStockActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnAddStockActionPerformed
+        
+        cardLayout.show(mainWorkArea, "Add_STOCK");
+        
+        
+    }//GEN-LAST:event_btnAddStockActionPerformed
 
 
     // Variables declaration - do not modify//GEN-BEGIN:variables

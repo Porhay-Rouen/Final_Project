@@ -4,16 +4,20 @@
  */
 package com.foodrescue.ui.supplier.grocery;
 
+import com.foodrescue.model.role.WorkAreaContext;
+
 /**
  *
  * @author lucas
  */
 public class AddStockPanel extends javax.swing.JPanel {
+    
+    private AddStockPanel addStockPanel;
 
     /**
      * Creates new form AddStockPanel
      */
-    public AddStockPanel() {
+    public AddStockPanel(WorkAreaContext context) {
         initComponents();
     }
 
