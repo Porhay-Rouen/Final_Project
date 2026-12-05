@@ -4,17 +4,58 @@
  */
 package com.foodrescue.ui.supplier.grocery;
 
+import java.awt.CardLayout;
+import javax.swing.table.DefaultTableModel;
+import com.foodrescue.model.role.WorkAreaContext;
+import com.foodrescue.model.food.FoodItem;
+
 /**
  *
  * @author lucas
  */
 public class GroceryInventoryClerkPanel extends javax.swing.JPanel {
+    
+    private CardLayout cardLayout;
+    private final WorkAreaContext context;
 
     /**
      * Creates new form GroceryInventoryClerkPanel
      */
-    public GroceryInventoryClerkPanel() {
+    public GroceryInventoryClerkPanel(WorkAreaContext context) {
         initComponents();
+        
+        
+        this.context = context;
+        
+        cardLayout = new CardLayout(); 
+        mainWorkArea.setLayout(cardLayout);
+        
+        mainWorkArea.remove(dashboardPanel);
+        mainWorkArea.add(dashboardPanel, "DASHBOARD");
+        
+        cardLayout.show(mainWorkArea, "DASHBOARD");
+        
+        loadInventory();
+        
+        
+    }
+    
+    private void loadInventory() {
+        DefaultTableModel model = (DefaultTableModel) tblInventory.getModel();
+        
+        model.setRowCount(0);
+        
+        for (FoodItem item : context.organization().getInventory().getItems()) {
+            model.addRow(new Object[]{
+                item.getName(),
+                item.getQuantity(),
+                item.getUnit(),
+                item.getExpirationDate()
+                
+                
+            });
+        }
+        
     }
 
     /**
@@ -26,19 +67,154 @@ public class GroceryInventoryClerkPanel extends javax.swing.JPanel {
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
+        headerPanel = new javax.swing.JPanel();
+        lblSystemTitle = new javax.swing.JLabel();
+        lblRole = new javax.swing.JLabel();
+        mainWorkArea = new javax.swing.JPanel();
+        dashboardPanel = new javax.swing.JPanel();
+        scrollInventory = new javax.swing.JScrollPane();
+        tblInventory = new javax.swing.JTable();
+        btnAddStock = new javax.swing.JButton();
+        btnRemoveStock = new javax.swing.JButton();
+        btnRemoveExpired = new javax.swing.JButton();
+
+        setBackground(new java.awt.Color(245, 246, 241));
+
+        headerPanel.setBackground(new java.awt.Color(27, 39, 51));
+
+        lblSystemTitle.setFont(new java.awt.Font("SansSerif", 1, 20)); // NOI18N
+        lblSystemTitle.setForeground(new java.awt.Color(255, 255, 255));
+        lblSystemTitle.setText("Community Food Rescue");
+
+        lblRole.setFont(new java.awt.Font("SansSerif", 1, 14)); // NOI18N
+        lblRole.setForeground(new java.awt.Color(255, 255, 255));
+        lblRole.setText("Grocery Inventory Clerk");
+
+        javax.swing.GroupLayout headerPanelLayout = new javax.swing.GroupLayout(headerPanel);
+        headerPanel.setLayout(headerPanelLayout);
+        headerPanelLayout.setHorizontalGroup(
+            headerPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(headerPanelLayout.createSequentialGroup()
+                .addContainerGap()
+                .addComponent(lblSystemTitle, javax.swing.GroupLayout.PREFERRED_SIZE, 306, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                .addComponent(lblRole)
+                .addContainerGap())
+        );
+        headerPanelLayout.setVerticalGroup(
+            headerPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(headerPanelLayout.createSequentialGroup()
+                .addContainerGap()
+                .addGroup(headerPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                    .addComponent(lblRole, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                    .addComponent(lblSystemTitle, javax.swing.GroupLayout.DEFAULT_SIZE, 37, Short.MAX_VALUE))
+                .addContainerGap(37, Short.MAX_VALUE))
+        );
+
+        mainWorkArea.setBackground(new java.awt.Color(245, 246, 241));
+
+        dashboardPanel.setBackground(new java.awt.Color(245, 246, 241));
+
+        tblInventory.setFont(new java.awt.Font("SansSerif", 1, 14)); // NOI18N
+        tblInventory.setModel(new javax.swing.table.DefaultTableModel(
+            new Object [][] {
+
+            },
+            new String [] {
+                "Food Name", "Quantity", "Unit", "Expiration Date"
+            }
+        ));
+        tblInventory.setSelectionBackground(new java.awt.Color(220, 233, 225));
+        scrollInventory.setViewportView(tblInventory);
+
+        btnAddStock.setBackground(new java.awt.Color(47, 125, 91));
+        btnAddStock.setFont(new java.awt.Font("SansSerif", 1, 14)); // NOI18N
+        btnAddStock.setForeground(new java.awt.Color(255, 255, 255));
+        btnAddStock.setText("Add Stock");
+
+        btnRemoveStock.setBackground(new java.awt.Color(27, 39, 51));
+        btnRemoveStock.setFont(new java.awt.Font("SansSerif", 1, 14)); // NOI18N
+        btnRemoveStock.setForeground(new java.awt.Color(255, 255, 255));
+        btnRemoveStock.setText("Remove Stock");
+
+        btnRemoveExpired.setBackground(new java.awt.Color(227, 163, 59));
+        btnRemoveExpired.setFont(new java.awt.Font("SansSerif", 1, 14)); // NOI18N
+        btnRemoveExpired.setForeground(new java.awt.Color(255, 255, 255));
+        btnRemoveExpired.setText("Remove Expired");
+
+        javax.swing.GroupLayout dashboardPanelLayout = new javax.swing.GroupLayout(dashboardPanel);
+        dashboardPanel.setLayout(dashboardPanelLayout);
+        dashboardPanelLayout.setHorizontalGroup(
+            dashboardPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(dashboardPanelLayout.createSequentialGroup()
+                .addContainerGap()
+                .addGroup(dashboardPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(dashboardPanelLayout.createSequentialGroup()
+                        .addComponent(btnAddStock, javax.swing.GroupLayout.PREFERRED_SIZE, 165, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGap(18, 18, 18)
+                        .addComponent(btnRemoveStock, javax.swing.GroupLayout.PREFERRED_SIZE, 160, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGap(18, 18, 18)
+                        .addComponent(btnRemoveExpired, javax.swing.GroupLayout.PREFERRED_SIZE, 164, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGap(0, 563, Short.MAX_VALUE))
+                    .addComponent(scrollInventory))
+                .addContainerGap())
+        );
+        dashboardPanelLayout.setVerticalGroup(
+            dashboardPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(dashboardPanelLayout.createSequentialGroup()
+                .addGap(51, 51, 51)
+                .addComponent(scrollInventory, javax.swing.GroupLayout.PREFERRED_SIZE, 431, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(18, 18, 18)
+                .addGroup(dashboardPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                    .addComponent(btnAddStock, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                    .addComponent(btnRemoveStock, javax.swing.GroupLayout.DEFAULT_SIZE, 41, Short.MAX_VALUE)
+                    .addComponent(btnRemoveExpired, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                .addContainerGap(73, Short.MAX_VALUE))
+        );
+
+        javax.swing.GroupLayout mainWorkAreaLayout = new javax.swing.GroupLayout(mainWorkArea);
+        mainWorkArea.setLayout(mainWorkAreaLayout);
+        mainWorkAreaLayout.setHorizontalGroup(
+            mainWorkAreaLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addComponent(dashboardPanel, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+        );
+        mainWorkAreaLayout.setVerticalGroup(
+            mainWorkAreaLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addComponent(dashboardPanel, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+        );
+
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(this);
         this.setLayout(layout);
         layout.setHorizontalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 400, Short.MAX_VALUE)
+            .addGroup(layout.createSequentialGroup()
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING, false)
+                    .addComponent(mainWorkArea, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                    .addComponent(headerPanel, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                .addGap(0, 0, Short.MAX_VALUE))
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 300, Short.MAX_VALUE)
+            .addGroup(layout.createSequentialGroup()
+                .addComponent(headerPanel, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(mainWorkArea, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
     }// </editor-fold>//GEN-END:initComponents
 
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JButton btnAddStock;
+    private javax.swing.JButton btnRemoveExpired;
+    private javax.swing.JButton btnRemoveStock;
+    private javax.swing.JPanel dashboardPanel;
+    private javax.swing.JPanel headerPanel;
+    private javax.swing.JLabel lblRole;
+    private javax.swing.JLabel lblSystemTitle;
+    private javax.swing.JPanel mainWorkArea;
+    private javax.swing.JScrollPane scrollInventory;
+    private javax.swing.JTable tblInventory;
     // End of variables declaration//GEN-END:variables
+
+ 
 }
