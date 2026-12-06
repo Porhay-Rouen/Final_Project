@@ -18,6 +18,7 @@ public class GroceryInventoryClerkPanel extends javax.swing.JPanel {
     private CardLayout cardLayout;
     private final WorkAreaContext context;
     private AddStockPanel addStockPanel;
+    private RemoveStockPanel removeStockPanel;
 
     /**
      * Creates new form GroceryInventoryClerkPanel
@@ -35,6 +36,8 @@ public class GroceryInventoryClerkPanel extends javax.swing.JPanel {
         mainWorkArea.add(dashboardPanel, "DASHBOARD");
         addStockPanel = new AddStockPanel(context);
         mainWorkArea.add(addStockPanel, "ADD_STOCK");
+        removeStockPanel = new RemoveStockPanel(context);
+        mainWorkArea.add(removeStockPanel, "REMOVE_STOCK");
         
         cardLayout.show(mainWorkArea, "DASHBOARD");
         
@@ -149,6 +152,11 @@ public class GroceryInventoryClerkPanel extends javax.swing.JPanel {
         btnRemoveStock.setFont(new java.awt.Font("SansSerif", 1, 14)); // NOI18N
         btnRemoveStock.setForeground(new java.awt.Color(255, 255, 255));
         btnRemoveStock.setText("Remove Stock");
+        btnRemoveStock.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnRemoveStockActionPerformed(evt);
+            }
+        });
 
         btnRemoveExpired.setBackground(new java.awt.Color(227, 163, 59));
         btnRemoveExpired.setFont(new java.awt.Font("SansSerif", 1, 14)); // NOI18N
@@ -222,6 +230,14 @@ public class GroceryInventoryClerkPanel extends javax.swing.JPanel {
         
     }//GEN-LAST:event_btnAddStockActionPerformed
 
+    private void btnRemoveStockActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnRemoveStockActionPerformed
+        // TODO add your handling code here:
+        removeStockPanel.refreshFoodItems();
+        cardLayout.show(mainWorkArea, "REMOVE_STOCK");
+        
+        
+    }//GEN-LAST:event_btnRemoveStockActionPerformed
+
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton btnAddStock;
@@ -235,6 +251,7 @@ public class GroceryInventoryClerkPanel extends javax.swing.JPanel {
     private javax.swing.JScrollPane scrollInventory;
     private javax.swing.JTable tblInventory;
     // End of variables declaration//GEN-END:variables
+
 
  
 }

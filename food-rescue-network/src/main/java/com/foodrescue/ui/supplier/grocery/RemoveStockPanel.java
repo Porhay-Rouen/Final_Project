@@ -4,19 +4,81 @@
  */
 package com.foodrescue.ui.supplier.grocery;
 
+import com.foodrescue.model.role.WorkAreaContext;
+import com.foodrescue.model.food.FoodItem;
+import javax.swing.JOptionPane;
+
 /**
  *
  * @author lucas
  */
 public class RemoveStockPanel extends javax.swing.JPanel {
+    
+    private final WorkAreaContext context;
 
     /**
      * Creates new form RemoveStockPanel
      */
-    public RemoveStockPanel() {
+    public RemoveStockPanel(WorkAreaContext context) {
         initComponents();
+        this.context = context;
+        loadFoodItems();
     }
 
+    
+    private void loadFoodItems() {
+        cmbFoodName.removeAllItems();
+        
+        for (FoodItem item : context.organization().getInventory().getItems()) {
+            String name = item.getName();
+            
+            boolean exists = false;
+            for (int i = 0; i < cmbFoodName.getItemCount(); i++) {
+                if (cmbFoodName.getItemAt(i).equalsIgnoreCase(name)) {
+                    exists = true;
+                    break;
+                }
+            }
+            
+            if (!exists && !item.isExpired()) {
+                cmbFoodName.addItem(name);
+            }
+        }
+    }
+    
+    
+    private void removeStock() {
+        try {
+            String name = (String) cmbFoodName.getSelectedItem();
+            int quantity = Integer.parseInt(txtQuantity.getText().trim());
+            
+            if (name == null) {
+                throw new IllegalArgumentException("No food item available.");
+            }
+            
+            context.organization().getInventory().remove(name, quantity);
+            
+            JOptionPane.showMessageDialog(this, "Stock removed successfully. ");
+            
+            clearForm();
+            ((GroceryInventoryClerkPanel) getParent().getParent()).showDashBoard();
+        } catch (Exception e) {
+            JOptionPane.showMessageDialog(this, e.getMessage(),
+                    "Invalid Input", JOptionPane.ERROR_MESSAGE);
+        }
+    }
+    
+    private void clearForm() {
+        txtQuantity.setText("");
+        
+        if (cmbFoodName.getItemCount() > 0) {
+            cmbFoodName.setSelectedIndex(0);
+        }
+    }
+    
+    public void refreshFoodItems() {
+        loadFoodItems();
+    }
     /**
      * This method is called from within the constructor to initialize the form.
      * WARNING: Do NOT modify this code. The content of this method is always
@@ -26,19 +88,124 @@ public class RemoveStockPanel extends javax.swing.JPanel {
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
+        lblFoodName = new javax.swing.JLabel();
+        txtQuantity = new javax.swing.JTextField();
+        lblQuantity = new javax.swing.JLabel();
+        cmbFoodName = new javax.swing.JComboBox<>();
+        btnRemove = new javax.swing.JButton();
+        btnClear = new javax.swing.JButton();
+        btnBack = new javax.swing.JButton();
+
+        setBackground(new java.awt.Color(245, 246, 241));
+
+        lblFoodName.setBackground(new java.awt.Color(27, 39, 51));
+        lblFoodName.setFont(new java.awt.Font("SansSerif", 0, 14)); // NOI18N
+        lblFoodName.setText("Food Name");
+
+        lblQuantity.setFont(new java.awt.Font("SansSerif", 0, 14)); // NOI18N
+        lblQuantity.setText("Quantity to Remove");
+
+        cmbFoodName.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Item 1", "Item 2", "Item 3", "Item 4" }));
+
+        btnRemove.setBackground(new java.awt.Color(47, 125, 91));
+        btnRemove.setFont(new java.awt.Font("SansSerif", 0, 14)); // NOI18N
+        btnRemove.setForeground(new java.awt.Color(255, 255, 255));
+        btnRemove.setText("Remove Stock");
+        btnRemove.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnRemoveActionPerformed(evt);
+            }
+        });
+
+        btnClear.setBackground(new java.awt.Color(27, 39, 51));
+        btnClear.setFont(new java.awt.Font("SansSerif", 0, 14)); // NOI18N
+        btnClear.setForeground(new java.awt.Color(255, 255, 255));
+        btnClear.setText("Clear");
+        btnClear.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnClearActionPerformed(evt);
+            }
+        });
+
+        btnBack.setBackground(new java.awt.Color(27, 39, 51));
+        btnBack.setFont(new java.awt.Font("SansSerif", 0, 14)); // NOI18N
+        btnBack.setForeground(new java.awt.Color(255, 255, 255));
+        btnBack.setText("Back");
+        btnBack.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnBackActionPerformed(evt);
+            }
+        });
+
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(this);
         this.setLayout(layout);
         layout.setHorizontalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 400, Short.MAX_VALUE)
+            .addGroup(layout.createSequentialGroup()
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(layout.createSequentialGroup()
+                        .addGap(284, 284, 284)
+                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                            .addComponent(lblQuantity, javax.swing.GroupLayout.DEFAULT_SIZE, 160, Short.MAX_VALUE)
+                            .addComponent(lblFoodName, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                        .addGap(216, 216, 216)
+                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                            .addComponent(txtQuantity)
+                            .addComponent(cmbFoodName, 0, 160, Short.MAX_VALUE)))
+                    .addGroup(layout.createSequentialGroup()
+                        .addGap(448, 448, 448)
+                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                            .addComponent(btnRemove, javax.swing.GroupLayout.DEFAULT_SIZE, 159, Short.MAX_VALUE)
+                            .addComponent(btnClear, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                            .addComponent(btnBack, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))))
+                .addContainerGap(280, Short.MAX_VALUE))
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 300, Short.MAX_VALUE)
+            .addGroup(layout.createSequentialGroup()
+                .addGap(92, 92, 92)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                    .addComponent(lblFoodName, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                    .addComponent(cmbFoodName, javax.swing.GroupLayout.DEFAULT_SIZE, 50, Short.MAX_VALUE))
+                .addGap(48, 48, 48)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(lblQuantity, javax.swing.GroupLayout.PREFERRED_SIZE, 51, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(txtQuantity, javax.swing.GroupLayout.PREFERRED_SIZE, 50, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGap(51, 51, 51)
+                .addComponent(btnRemove, javax.swing.GroupLayout.PREFERRED_SIZE, 52, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(18, 18, 18)
+                .addComponent(btnClear, javax.swing.GroupLayout.PREFERRED_SIZE, 51, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(18, 18, 18)
+                .addComponent(btnBack, javax.swing.GroupLayout.PREFERRED_SIZE, 53, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addContainerGap(135, Short.MAX_VALUE))
         );
     }// </editor-fold>//GEN-END:initComponents
 
+    private void btnRemoveActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnRemoveActionPerformed
+        // TODO add your handling code here:
+        removeStock();
+    }//GEN-LAST:event_btnRemoveActionPerformed
+
+    private void btnClearActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnClearActionPerformed
+        // TODO add your handling code here:
+        clearForm();
+    }//GEN-LAST:event_btnClearActionPerformed
+
+    private void btnBackActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnBackActionPerformed
+        // TODO add your handling code here:
+        ((GroceryInventoryClerkPanel) getParent().getParent()).showDashBoard();
+    }//GEN-LAST:event_btnBackActionPerformed
+
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JButton btnBack;
+    private javax.swing.JButton btnClear;
+    private javax.swing.JButton btnRemove;
+    private javax.swing.JComboBox<String> cmbFoodName;
+    private javax.swing.JLabel lblFoodName;
+    private javax.swing.JLabel lblQuantity;
+    private javax.swing.JTextField txtQuantity;
     // End of variables declaration//GEN-END:variables
+
+
 }

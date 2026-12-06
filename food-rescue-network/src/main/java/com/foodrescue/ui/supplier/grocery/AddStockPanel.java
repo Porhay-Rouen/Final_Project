@@ -5,6 +5,9 @@
 package com.foodrescue.ui.supplier.grocery;
 
 import com.foodrescue.model.role.WorkAreaContext;
+import com.foodrescue.model.food.FoodItem;
+import java.time.LocalDate;
+import javax.swing.JOptionPane;
 
 /**
  *
@@ -12,15 +15,49 @@ import com.foodrescue.model.role.WorkAreaContext;
  */
 public class AddStockPanel extends javax.swing.JPanel {
     
-    private AddStockPanel addStockPanel;
+    private final WorkAreaContext context;
 
     /**
      * Creates new form AddStockPanel
      */
     public AddStockPanel(WorkAreaContext context) {
         initComponents();
+        this.context = context;
+        
     }
 
+    
+    private void submitStock() {
+        try {
+            String name = txtFoodName.getText().trim();
+            int quantity = Integer.parseInt(txtQuantity.getText().trim());
+            String unit = cmbUnit.getSelectedItem().toString();
+            LocalDate expirationDate = LocalDate.parse(
+                      txtExpirationDate.getText().trim());
+            
+            FoodItem item = new FoodItem(name, quantity, unit, expirationDate);
+            
+            context.organization().getInventory().add(item);
+            
+            JOptionPane.showMessageDialog(this, "Stock added successfuly.");
+            
+            clearForm();
+            ((GroceryInventoryClerkPanel) getParent().getParent()).showDashBoard();
+            
+            
+        } catch (Exception e) {
+            JOptionPane.showMessageDialog(this, e.getMessage(),
+                    "Invalid Input", JOptionPane.ERROR_MESSAGE);
+        }
+    }
+    
+    private void clearForm() {
+        txtFoodName.setText("");
+        txtQuantity.setText("");
+        cmbUnit.setSelectedIndex(0);
+        txtExpirationDate.setText("");
+    }
+   
     /**
      * This method is called from within the constructor to initialize the form.
      * WARNING: Do NOT modify this code. The content of this method is always
@@ -63,16 +100,31 @@ public class AddStockPanel extends javax.swing.JPanel {
         btnSubmit.setFont(new java.awt.Font("SansSerif", 0, 14)); // NOI18N
         btnSubmit.setForeground(new java.awt.Color(255, 255, 255));
         btnSubmit.setText("Add Stock");
+        btnSubmit.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnSubmitActionPerformed(evt);
+            }
+        });
 
         btnClear.setBackground(new java.awt.Color(27, 39, 51));
         btnClear.setFont(new java.awt.Font("SansSerif", 0, 14)); // NOI18N
         btnClear.setForeground(new java.awt.Color(255, 255, 255));
         btnClear.setText("Clear");
+        btnClear.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnClearActionPerformed(evt);
+            }
+        });
 
         btnBack.setBackground(new java.awt.Color(27, 39, 51));
         btnBack.setFont(new java.awt.Font("SansSerif", 0, 14)); // NOI18N
         btnBack.setForeground(new java.awt.Color(255, 255, 255));
         btnBack.setText("Back");
+        btnBack.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnBackActionPerformed(evt);
+            }
+        });
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(this);
         this.setLayout(layout);
@@ -116,7 +168,7 @@ public class AddStockPanel extends javax.swing.JPanel {
                     .addComponent(lblQuantity, javax.swing.GroupLayout.PREFERRED_SIZE, 42, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(txtQuantity, javax.swing.GroupLayout.DEFAULT_SIZE, 42, Short.MAX_VALUE))
                 .addGap(18, 18, 18)
-                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addComponent(lblUnit, javax.swing.GroupLayout.PREFERRED_SIZE, 42, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(cmbUnit, javax.swing.GroupLayout.PREFERRED_SIZE, 42, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addGap(18, 18, 18)
@@ -133,6 +185,22 @@ public class AddStockPanel extends javax.swing.JPanel {
         );
     }// </editor-fold>//GEN-END:initComponents
 
+    private void btnSubmitActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnSubmitActionPerformed
+        // TODO add your handling code here:
+        submitStock();
+    }//GEN-LAST:event_btnSubmitActionPerformed
+
+    private void btnClearActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnClearActionPerformed
+        // TODO add your handling code here:
+        clearForm();
+    }//GEN-LAST:event_btnClearActionPerformed
+
+    private void btnBackActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnBackActionPerformed
+        // TODO add your handling code here:
+        ((GroceryInventoryClerkPanel) getParent().getParent()).showDashBoard();
+    }//GEN-LAST:event_btnBackActionPerformed
+
+    
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton btnBack;
