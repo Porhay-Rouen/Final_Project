@@ -5,9 +5,11 @@
 package com.foodrescue.ui.supplier.grocery;
 
 import java.awt.CardLayout;
+import java.util.List;
 import javax.swing.table.DefaultTableModel;
 import com.foodrescue.model.role.WorkAreaContext;
 import com.foodrescue.model.food.FoodItem;
+import javax.swing.JOptionPane;
 
 /**
  *
@@ -162,6 +164,11 @@ public class GroceryInventoryClerkPanel extends javax.swing.JPanel {
         btnRemoveExpired.setFont(new java.awt.Font("SansSerif", 1, 14)); // NOI18N
         btnRemoveExpired.setForeground(new java.awt.Color(255, 255, 255));
         btnRemoveExpired.setText("Remove Expired");
+        btnRemoveExpired.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnRemoveExpiredActionPerformed(evt);
+            }
+        });
 
         javax.swing.GroupLayout dashboardPanelLayout = new javax.swing.GroupLayout(dashboardPanel);
         dashboardPanel.setLayout(dashboardPanelLayout);
@@ -237,6 +244,16 @@ public class GroceryInventoryClerkPanel extends javax.swing.JPanel {
         
         
     }//GEN-LAST:event_btnRemoveStockActionPerformed
+
+    private void btnRemoveExpiredActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnRemoveExpiredActionPerformed
+        // TODO add your handling code here:
+        List<FoodItem> removed = context.organization()
+                .getInventory().removeExpired();
+        
+        loadInventory();
+        
+        JOptionPane.showMessageDialog(this, removed.size() + " expired food batches removed.");
+    }//GEN-LAST:event_btnRemoveExpiredActionPerformed
 
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
