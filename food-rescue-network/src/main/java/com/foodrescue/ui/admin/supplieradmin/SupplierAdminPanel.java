@@ -7,6 +7,7 @@ package com.foodrescue.ui.admin.supplieradmin;
 import com.foodrescue.model.role.WorkAreaContext;
 import com.foodrescue.model.org.Organization;
 import javax.swing.table.DefaultTableModel;
+import java.awt.CardLayout;
 
 /**
  *
@@ -15,6 +16,8 @@ import javax.swing.table.DefaultTableModel;
 public class SupplierAdminPanel extends javax.swing.JPanel {
     
     private final WorkAreaContext context;
+    private CardLayout cardLayout;
+    private CreateOrganizationPanel createOrganizationPanel;
 
     /**
      * Creates new form SupplierAdminPanel
@@ -24,7 +27,19 @@ public class SupplierAdminPanel extends javax.swing.JPanel {
         this.context = context;
         
         tblOrganizations.setRowHeight(32);
+        
+        cardLayout = new CardLayout();
+        mainWorkArea.setLayout(cardLayout);
+        
+        createOrganizationPanel = new CreateOrganizationPanel(context);
+        
+        mainWorkArea.add(dashboardPanel, "DASHBOARD");
+        mainWorkArea.add(createOrganizationPanel, "CREATE_ORG");
+        
         loadOrganizations();
+        
+        btnCreateOrganization.addActionListener(e ->
+                             cardLayout.show(mainWorkArea, "CREATE_ORG"));
     }
     
     private void loadOrganizations() {
@@ -43,6 +58,10 @@ public class SupplierAdminPanel extends javax.swing.JPanel {
         lblOrganizationCountValue.setText(
                 String.valueOf(context.enterprise().getOrganizations().size())
         );
+    }
+    
+    public void showDashboard() {
+        loadOrganizations();
     }
 
     /**
