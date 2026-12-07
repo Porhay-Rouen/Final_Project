@@ -4,17 +4,45 @@
  */
 package com.foodrescue.ui.admin.supplieradmin;
 
+import com.foodrescue.model.role.WorkAreaContext;
+import com.foodrescue.model.org.Organization;
+import javax.swing.table.DefaultTableModel;
+
 /**
  *
  * @author lucas
  */
 public class SupplierAdminPanel extends javax.swing.JPanel {
+    
+    private final WorkAreaContext context;
 
     /**
      * Creates new form SupplierAdminPanel
      */
-    public SupplierAdminPanel() {
+    public SupplierAdminPanel(WorkAreaContext context) {
         initComponents();
+        this.context = context;
+        
+        tblOrganizations.setRowHeight(32);
+        loadOrganizations();
+    }
+    
+    private void loadOrganizations() {
+        DefaultTableModel model = 
+                (DefaultTableModel) tblOrganizations.getModel();
+        
+        model.setRowCount(0);
+        
+        for (Organization org : context.enterprise().getOrganizations()) {
+            model.addRow(new Object[]{
+                org.getName(),
+                org.getType(),
+            });
+        }
+        
+        lblOrganizationCountValue.setText(
+                String.valueOf(context.enterprise().getOrganizations().size())
+        );
     }
 
     /**
@@ -31,6 +59,12 @@ public class SupplierAdminPanel extends javax.swing.JPanel {
         lblRoleName = new javax.swing.JLabel();
         mainWorkArea = new javax.swing.JPanel();
         dashboardPanel = new javax.swing.JPanel();
+        organizationCountCard = new javax.swing.JPanel();
+        lblOrganizationCount = new javax.swing.JLabel();
+        lblOrganizationCountValue = new javax.swing.JLabel();
+        btnCreateOrganization = new javax.swing.JButton();
+        scrollOrganizations = new javax.swing.JScrollPane();
+        tblOrganizations = new javax.swing.JTable();
 
         setBackground(new java.awt.Color(245, 246, 241));
 
@@ -66,15 +100,83 @@ public class SupplierAdminPanel extends javax.swing.JPanel {
 
         dashboardPanel.setBackground(new java.awt.Color(245, 246, 241));
 
+        organizationCountCard.setBackground(new java.awt.Color(255, 255, 255));
+
+        lblOrganizationCount.setBackground(new java.awt.Color(27, 39, 51));
+        lblOrganizationCount.setFont(new java.awt.Font("SansSerif", 1, 14)); // NOI18N
+        lblOrganizationCount.setText("Total Organizations");
+
+        lblOrganizationCountValue.setFont(new java.awt.Font("SansSerif", 1, 24)); // NOI18N
+        lblOrganizationCountValue.setText("2");
+
+        javax.swing.GroupLayout organizationCountCardLayout = new javax.swing.GroupLayout(organizationCountCard);
+        organizationCountCard.setLayout(organizationCountCardLayout);
+        organizationCountCardLayout.setHorizontalGroup(
+            organizationCountCardLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(organizationCountCardLayout.createSequentialGroup()
+                .addGap(21, 21, 21)
+                .addGroup(organizationCountCardLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(lblOrganizationCountValue, javax.swing.GroupLayout.PREFERRED_SIZE, 44, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(lblOrganizationCount, javax.swing.GroupLayout.PREFERRED_SIZE, 155, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addContainerGap(234, Short.MAX_VALUE))
+        );
+        organizationCountCardLayout.setVerticalGroup(
+            organizationCountCardLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(organizationCountCardLayout.createSequentialGroup()
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                .addComponent(lblOrganizationCount, javax.swing.GroupLayout.PREFERRED_SIZE, 32, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(lblOrganizationCountValue, javax.swing.GroupLayout.PREFERRED_SIZE, 42, javax.swing.GroupLayout.PREFERRED_SIZE))
+        );
+
+        btnCreateOrganization.setBackground(new java.awt.Color(47, 125, 91));
+        btnCreateOrganization.setFont(new java.awt.Font("SansSerif", 1, 14)); // NOI18N
+        btnCreateOrganization.setForeground(new java.awt.Color(255, 255, 255));
+        btnCreateOrganization.setText("+ Create Organization");
+
+        tblOrganizations.setFont(new java.awt.Font("SansSerif", 0, 14)); // NOI18N
+        tblOrganizations.setModel(new javax.swing.table.DefaultTableModel(
+            new Object [][] {
+                {null, null},
+                {null, null},
+                {null, null},
+                {null, null}
+            },
+            new String [] {
+                "Organization Name", "Organization Type"
+            }
+        ));
+        tblOrganizations.setGridColor(new java.awt.Color(226, 229, 223));
+        tblOrganizations.setSelectionBackground(new java.awt.Color(220, 235, 226));
+        tblOrganizations.setSelectionForeground(new java.awt.Color(27, 39, 51));
+        tblOrganizations.setShowHorizontalLines(true);
+        scrollOrganizations.setViewportView(tblOrganizations);
+
         javax.swing.GroupLayout dashboardPanelLayout = new javax.swing.GroupLayout(dashboardPanel);
         dashboardPanel.setLayout(dashboardPanelLayout);
         dashboardPanelLayout.setHorizontalGroup(
             dashboardPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 1100, Short.MAX_VALUE)
+            .addGroup(dashboardPanelLayout.createSequentialGroup()
+                .addContainerGap()
+                .addGroup(dashboardPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(scrollOrganizations)
+                    .addGroup(dashboardPanelLayout.createSequentialGroup()
+                        .addComponent(organizationCountCard, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGap(198, 198, 198)
+                        .addComponent(btnCreateOrganization, javax.swing.GroupLayout.PREFERRED_SIZE, 207, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGap(0, 0, Short.MAX_VALUE)))
+                .addContainerGap())
         );
         dashboardPanelLayout.setVerticalGroup(
             dashboardPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 620, Short.MAX_VALUE)
+            .addGroup(dashboardPanelLayout.createSequentialGroup()
+                .addContainerGap()
+                .addGroup(dashboardPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+                    .addComponent(organizationCountCard, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(btnCreateOrganization, javax.swing.GroupLayout.PREFERRED_SIZE, 41, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGap(93, 93, 93)
+                .addComponent(scrollOrganizations, javax.swing.GroupLayout.PREFERRED_SIZE, 363, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addContainerGap(72, Short.MAX_VALUE))
         );
 
         javax.swing.GroupLayout mainWorkAreaLayout = new javax.swing.GroupLayout(mainWorkArea);
@@ -106,10 +208,16 @@ public class SupplierAdminPanel extends javax.swing.JPanel {
 
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JButton btnCreateOrganization;
     private javax.swing.JPanel dashboardPanel;
     private javax.swing.JPanel headerPanel;
+    private javax.swing.JLabel lblOrganizationCount;
+    private javax.swing.JLabel lblOrganizationCountValue;
     private javax.swing.JLabel lblRoleName;
     private javax.swing.JLabel lblSystemTitle;
     private javax.swing.JPanel mainWorkArea;
+    private javax.swing.JPanel organizationCountCard;
+    private javax.swing.JScrollPane scrollOrganizations;
+    private javax.swing.JTable tblOrganizations;
     // End of variables declaration//GEN-END:variables
 }
