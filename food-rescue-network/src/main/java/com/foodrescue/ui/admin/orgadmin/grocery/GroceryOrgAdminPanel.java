@@ -8,12 +8,12 @@ package com.foodrescue.ui.admin.orgadmin.grocery;
  *
  * @author lucas
  */
-public class Sample extends javax.swing.JPanel {
+public class GroceryOrgAdminPanel extends javax.swing.JPanel {
 
     /**
-     * Creates new form GroceryInventoryClerkPanel
+     * Creates new form GroceryOrgAdminPanel
      */
-    public Sample() {
+    public GroceryOrgAdminPanel() {
         initComponents();
     }
 

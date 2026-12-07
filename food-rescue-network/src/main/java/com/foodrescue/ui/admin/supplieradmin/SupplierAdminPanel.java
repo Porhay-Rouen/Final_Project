@@ -62,6 +62,7 @@ public class SupplierAdminPanel extends javax.swing.JPanel {
     
     public void showDashboard() {
         loadOrganizations();
+        cardLayout.show(mainWorkArea, "DASHBOARD");
     }
 
     /**
