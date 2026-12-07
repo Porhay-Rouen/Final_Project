@@ -86,6 +86,15 @@ public final class DataSeeder {
                         FAKER.number().numberBetween(5, 60), "kg", days(FAKER.number().numberBetween(3, 30))));
             }
         }
+        
+        // TEMP TEST - delete before committing
+        var flow = new com.foodrescue.service.WorkflowService();
+        var users = eco.getUserDirectory();
+        var req = flow.submitDonation(users.find("restaurant.manager").get(), bank,
+                java.util.List.of(new FoodItem("Soup", 30, "cans", days(10))));
+        flow.acceptDonation(req, users.find("donation.coordinator").get());
+        flow.assignPickup(req, bank.getAvailableVolunteers().get(0), users.find("delivery.coordinator").get());
+        flow.startPickup(req, users.find("delivery.coordinator").get());
         return eco;
     }
 
