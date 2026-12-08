@@ -63,7 +63,7 @@ public class AdminPanel extends JPanel {
         cardsPanel.setBackground(PAPER);
         cardsPanel.add(buildUsers(), "users");
         cardsPanel.add(buildOrgs(), "orgs");
-        cardsPanel.add(card("Reports"), "reports");
+        cardsPanel.add(new com.foodrescue.ui.ReportsPanel(ctx.ecosystem()), "reports");
         add(cardsPanel, BorderLayout.CENTER);
         cmbOrg.addActionListener(e -> { if (!refreshing) updateRoles(); });
         cmbEnterprise.addActionListener(e -> { if (!refreshing) updateTypes(); });
