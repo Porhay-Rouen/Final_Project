@@ -1,8 +1,5 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
- */
 package com.foodrescue.ui.admin;
+
 import com.foodrescue.model.org.Enterprise;
 import com.foodrescue.model.org.Organization;
 import com.foodrescue.model.org.OrganizationType;
@@ -18,11 +15,7 @@ import java.util.Comparator;
 import java.util.List;
 import javax.swing.*;
 import javax.swing.table.DefaultTableModel;
-
-/**
- *
- * @author macbookpro
- */
+import java.util.stream.Collectors;
 
 public class AdminPanel extends JPanel {
 
@@ -39,6 +32,11 @@ public class AdminPanel extends JPanel {
     private final JPanel cardsPanel = new JPanel(cards);
     private final List<JLabel> errorLabels = new ArrayList<>();
     private boolean refreshing = false;
+    
+    private final DefaultTableModel enterprisesModel = model("Enterprise", "Type", "Organizations", "Administrators");
+    private final DefaultTableModel networkModel = model("Item", "Value");
+    private final JTable tblEnterprises = table(enterprisesModel);
+    private final JTable tblNetwork = table(networkModel);
 
     private final DefaultTableModel usersModel = model("Username", "Full name", "Role", "Organization");
     private final DefaultTableModel orgsModel = model("Organization", "Type", "Enterprise", "Users");
@@ -71,11 +69,16 @@ public class AdminPanel extends JPanel {
         cardsPanel.setBackground(PAPER);
         cardsPanel.add(buildUsers(), "users");
         cardsPanel.add(buildOrgs(), "orgs");
-        cardsPanel.add(card("Reports"), "reports");
+        
+        Role.Scope scope = actor.getRole().getScope();
+        if (scope != Role.Scope.ORGANIZATION) cardsPanel.add(buildEnterprises(), "enterprises");
+        if (scope == Role.Scope.NETWORK || scope == Role.Scope.SYSTEM) cardsPanel.add(buildNetwork(), "network");
+        cardsPanel.add(new com.foodrescue.ui.ReportsPanel(ctx.ecosystem()), "reports");
         add(cardsPanel, BorderLayout.CENTER);
         cmbOrg.addActionListener(e -> { if (!refreshing) updateRoles(); });
         cmbEnterprise.addActionListener(e -> { if (!refreshing) updateTypes(); });
         refreshAll();
+        loadOverview();
     }
 
     // ---------- screens ----------
@@ -85,12 +88,69 @@ public class AdminPanel extends JPanel {
         menu.setBackground(MENU);
         menu.setBorder(BorderFactory.createEmptyBorder(16, 16, 16, 16));
         menu.setPreferredSize(new Dimension(180, 0));
+
+        JLabel who = new JLabel("<html><body style='width:130px'>" + actor.getRole().getName() + "</body></html>");
+        who.setFont(BODY.deriveFont(Font.BOLD));
+        who.setForeground(INK);
+        JLabel where = new JLabel("<html><body style='width:130px'>" + scopeText() + "</body></html>");
+        where.setFont(BODY.deriveFont(12f));
+        where.setForeground(INK);
+        menu.add(who);
+        menu.add(where);
+        menu.add(Box.createVerticalStrut(16));
+
         menu.add(menuButton("Users", () -> go("users")));
         menu.add(Box.createVerticalStrut(8));
         menu.add(menuButton("Organizations", () -> go("orgs")));
         menu.add(Box.createVerticalStrut(8));
-        menu.add(menuButton("Reports", () -> go("reports")));
-        return menu;
+        Role.Scope scope = actor.getRole().getScope();
+        if (scope != Role.Scope.ORGANIZATION) {
+            menu.add(menuButton("Enterprises", () -> go("enterprises")));
+            menu.add(Box.createVerticalStrut(8));
+        }
+        if (scope == Role.Scope.NETWORK || scope == Role.Scope.SYSTEM) {
+            menu.add(menuButton("Network", () -> go("network")));
+            menu.add(Box.createVerticalStrut(8));
+        }
+            menu.add(menuButton("Reports", () -> go("reports")));
+            return menu;
+        }
+
+    private JPanel buildEnterprises() {
+    JPanel p = card("Enterprises");
+    p.add(new JScrollPane(tblEnterprises), BorderLayout.CENTER);
+    return p;
+}
+
+    private JPanel buildNetwork() {
+        JPanel p = card("Network");
+        p.add(new JScrollPane(tblNetwork), BorderLayout.CENTER);
+        return p;
+    }
+
+    private void loadOverview() {
+        enterprisesModel.setRowCount(0);
+        for (Enterprise e : enterpriseChoices) {
+            String admins = e.getAdmins().stream().map(User::getUsername)
+                    .collect(Collectors.joining(", "));
+            enterprisesModel.addRow(new Object[]{e.getName(), e.getType(),
+                    e.getOrganizations().size(), admins.isEmpty() ? "-" : admins});
+        }
+        networkModel.setRowCount(0);
+        networkModel.addRow(new Object[]{"Ecosystem", ecosystem.getName()});
+        for (var n : ecosystem.getNetworks()) {
+            networkModel.addRow(new Object[]{"Network", n.getName()});
+            networkModel.addRow(new Object[]{"Enterprises in network", n.getEnterprises().size()});
+        }
+        networkModel.addRow(new Object[]{"Total organizations", ecosystem.getAllOrganizations().size()});
+        networkModel.addRow(new Object[]{"Total users", ecosystem.getUserDirectory().getAll().size()});
+    }
+    private String scopeText() {
+        return switch (actor.getRole().getScope()) {
+            case ORGANIZATION -> actor.getOrganization() != null ? actor.getOrganization().getName() : "Organization";
+            case ENTERPRISE -> actor.getEnterprise() != null ? actor.getEnterprise().getName() : "Enterprise";
+            case NETWORK, SYSTEM -> "Whole network";
+        };
     }
 
     private JPanel buildUsers() {

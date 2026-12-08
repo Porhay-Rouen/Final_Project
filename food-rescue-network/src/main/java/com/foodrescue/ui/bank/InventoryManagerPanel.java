@@ -9,6 +9,7 @@ import com.foodrescue.model.request.DonationCollectionRequest;
 import com.foodrescue.model.request.RequestStatus;
 import com.foodrescue.model.role.WorkAreaContext;
 import com.foodrescue.service.WorkflowService;
+import java.awt.BorderLayout;
 
 /**
  *
@@ -32,6 +33,9 @@ public class InventoryManagerPanel extends javax.swing.JPanel {
         btnReceive.addActionListener(e -> receiveFood());
         loadStock();
         loadCollections();
+        reports.removeAll();
+        reports.setLayout(new BorderLayout());
+        reports.add(new com.foodrescue.ui.ReportsPanel(ctx.ecosystem()), BorderLayout.CENTER);
     }
     
     private void show(String card) {

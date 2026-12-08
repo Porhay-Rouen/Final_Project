@@ -26,7 +26,7 @@ public class DistributionCoordinatorPanel extends JPanel {
     private final DefaultTableModel allocatedModel = model("Shelter", "Allocated items", "Qty", "Status");
     private final JTable tblRequests = table(requestsModel);
     private final JTable tblAllocated = table(allocatedModel);
-    private final JLabel lblError = new JLabel(" ");
+    private final List<JLabel> errorLabels = new java.util.ArrayList<>();
     private List<FoodRequest> shown = List.of();
 
     public DistributionCoordinatorPanel(WorkAreaContext ctx) {
@@ -64,8 +64,9 @@ public class DistributionCoordinatorPanel extends JPanel {
         JPanel south = new JPanel();
         south.setLayout(new BoxLayout(south, BoxLayout.Y_AXIS));
         south.setOpaque(false);
-        lblError.setFont(BODY);
-        lblError.setAlignmentX(Component.LEFT_ALIGNMENT);
+        JLabel err = new JLabel(" ");
+        err.setFont(BODY);
+        errorLabels.add(err);
         JPanel row = new JPanel(new FlowLayout(FlowLayout.LEFT, 8, 8));
         row.setOpaque(false);
         row.setAlignmentX(Component.LEFT_ALIGNMENT);
@@ -75,7 +76,7 @@ public class DistributionCoordinatorPanel extends JPanel {
         reject.addActionListener(e -> decide(false));
         row.add(approve);
         row.add(reject);
-        south.add(lblError);
+        south.add(err);
         south.add(row);
         p.add(south, BorderLayout.SOUTH);
         return p;
@@ -88,9 +89,8 @@ public class DistributionCoordinatorPanel extends JPanel {
     }
 
     private JPanel buildReports() {
-        return card("Reports");
-    }
-
+    return new com.foodrescue.ui.ReportsPanel(ctx.ecosystem());
+        }
     // ---------- loading data ----------
     private void loadRequests() {
         requestsModel.setRowCount(0);
@@ -141,8 +141,10 @@ public class DistributionCoordinatorPanel extends JPanel {
     }
 
     private void msg(String text, boolean ok) {
-        lblError.setForeground(ok ? GREEN : RED);
-        lblError.setText(text);
+        for (JLabel l : errorLabels) {
+        l.setForeground(ok ? GREEN : RED);
+        l.setText(text);
+    }
     }
 
     // ---------- small helpers ----------

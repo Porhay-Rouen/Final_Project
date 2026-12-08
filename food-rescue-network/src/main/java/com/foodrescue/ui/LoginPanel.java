@@ -28,7 +28,7 @@ import javax.swing.border.LineBorder;
  */
 public class LoginPanel extends JPanel {
 
-      private final AuthService authService;
+    private final AuthService authService;
     private final Consumer<Session> onSuccess;
 
     private final JTextField usernameField = new JTextField();
@@ -45,6 +45,7 @@ public class LoginPanel extends JPanel {
         setBackground(Theme.PAPER);
         add(buildCard());
         wireEvents();
+        
     }
 
     private JPanel buildCard() {
@@ -54,7 +55,7 @@ public class LoginPanel extends JPanel {
         card.setBorder(BorderFactory.createCompoundBorder(
                 new LineBorder(Theme.INK, 2, true),
                 new EmptyBorder(24, 24, 24, 24)));
-        card.setPreferredSize(new Dimension(380, 360));
+        card.setPreferredSize(new Dimension(380, 500));
 
         JLabel title = new JLabel("Food Rescue Network");
         title.setFont(Theme.TITLE);
@@ -68,7 +69,10 @@ public class LoginPanel extends JPanel {
                 passwordField, passwordError, loginButton}) {
             c.setAlignmentX(Component.LEFT_ALIGNMENT);
         }
-
+        
+        
+        card.add(buildLogo());
+        card.add(Box.createVerticalStrut(8));
         card.add(title);
         card.add(Box.createVerticalStrut(24));
         card.add(labelFor("Username"));
@@ -83,6 +87,28 @@ public class LoginPanel extends JPanel {
         return card;
     }
 
+    private JLabel buildLogo() {
+    JLabel logo = new JLabel();
+    javax.swing.ImageIcon icon = null;
+    java.net.URL url = getClass().getResource("/images/login.png");
+    if (url != null) {
+        icon = new javax.swing.ImageIcon(url);
+    } else {
+        java.io.File f = new java.io.File("src/main/resources/images/login.png");
+        if (f.exists()) {
+            icon = new javax.swing.ImageIcon(f.getPath());
+        } else {
+            System.err.println("Logo not found. Looked in classpath and " + f.getAbsolutePath());
+        }
+    }
+    if (icon != null) {
+        logo.setIcon(new javax.swing.ImageIcon(
+                icon.getImage().getScaledInstance(120, -1, java.awt.Image.SCALE_SMOOTH)));
+    }
+    logo.setAlignmentX(Component.LEFT_ALIGNMENT);
+    return logo;
+    
+}
     private JLabel labelFor(String text) {
         JLabel l = new JLabel(text);
         l.setFont(Theme.BODY);
@@ -181,19 +207,28 @@ public class LoginPanel extends JPanel {
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
+        lblLogo = new javax.swing.JLabel();
+
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(this);
         this.setLayout(layout);
         layout.setHorizontalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 528, Short.MAX_VALUE)
+            .addGroup(layout.createSequentialGroup()
+                .addGap(217, 217, 217)
+                .addComponent(lblLogo)
+                .addContainerGap(311, Short.MAX_VALUE))
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 428, Short.MAX_VALUE)
+            .addGroup(layout.createSequentialGroup()
+                .addGap(24, 24, 24)
+                .addComponent(lblLogo)
+                .addContainerGap(404, Short.MAX_VALUE))
         );
     }// </editor-fold>//GEN-END:initComponents
 
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JLabel lblLogo;
     // End of variables declaration//GEN-END:variables
 }
