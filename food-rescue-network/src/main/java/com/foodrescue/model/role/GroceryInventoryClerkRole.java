@@ -2,6 +2,7 @@ package com.foodrescue.model.role;
 
 import com.foodrescue.model.org.EnterpriseType;
 import com.foodrescue.ui.PlaceholderPanel;
+import com.foodrescue.ui.supplier.grocery.GroceryInventoryClerkPanel;
 import javax.swing.JPanel;
 
 /** Grocery Inventory Clerk. TODO(owner): replace PlaceholderPanel with the real work area panel. */
@@ -12,6 +13,6 @@ public class GroceryInventoryClerkRole extends Role {
 
     @Override
     public JPanel createWorkArea(WorkAreaContext context) {
-        return new PlaceholderPanel(getName(), context);
+        return new GroceryInventoryClerkPanel(context);
     }
 }
