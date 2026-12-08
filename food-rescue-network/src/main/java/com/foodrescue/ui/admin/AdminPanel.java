@@ -1,8 +1,5 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
- */
 package com.foodrescue.ui.admin;
+
 import com.foodrescue.model.org.Enterprise;
 import com.foodrescue.model.org.Organization;
 import com.foodrescue.model.org.OrganizationType;
@@ -18,11 +15,6 @@ import java.util.Comparator;
 import java.util.List;
 import javax.swing.*;
 import javax.swing.table.DefaultTableModel;
-
-/**
- *
- * @author macbookpro
- */
 
 public class AdminPanel extends JPanel {
 

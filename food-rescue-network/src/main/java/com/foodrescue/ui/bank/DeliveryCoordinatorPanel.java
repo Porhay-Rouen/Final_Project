@@ -56,7 +56,7 @@ public class DeliveryCoordinatorPanel extends JPanel {
         cardsPanel.add(buildPickups(), "pickups");
         cardsPanel.add(buildDeliveries(), "deliveries");
         cardsPanel.add(buildVolunteers(), "volunteers");
-        cardsPanel.add(card("Reports"), "reports");
+        cardsPanel.add(new com.foodrescue.ui.ReportsPanel(ctx.ecosystem()), "reports");
         add(cardsPanel, BorderLayout.CENTER);
         refreshAll();
     }
