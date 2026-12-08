@@ -55,10 +55,9 @@ public class RestaurantManagerPanel extends javax.swing.JPanel {
                 .filter(r -> r.getStatus() == RequestStatus.COMPLETED)
                 .count();
         
-        lblPendingAmount.setText(String.valueOf(pending));
-        lblTotalDonationsAmount.setText(String.valueOf(requests.size()));
-        lblCollectedAmount.setText(String.valueOf(collected));
-        
+        lblTotalDonationsAmount.setText(String.valueOf(pending));
+        lblPendingAmount.setText(String.valueOf(collected));
+        lblCollectedAmount.setText(String.valueOf(requests.size()));        
     }
     
     public void showDashboard() {
