@@ -55,10 +55,9 @@ public class RestaurantManagerPanel extends javax.swing.JPanel {
                 .filter(r -> r.getStatus() == RequestStatus.COMPLETED)
                 .count();
         
-        lblPendingAmount.setText(String.valueOf(pending));
-        lblTotalDonationsAmount.setText(String.valueOf(requests.size()));
-        lblCollectedAmount.setText(String.valueOf(collected));
-        
+        lblTotalDonationsAmount.setText(String.valueOf(pending));
+        lblPendingAmount.setText(String.valueOf(collected));
+        lblCollectedAmount.setText(String.valueOf(requests.size()));        
     }
     
     public void showDashboard() {
@@ -75,9 +74,6 @@ public class RestaurantManagerPanel extends javax.swing.JPanel {
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
-        Header = new javax.swing.JPanel();
-        lblAppTitle = new javax.swing.JLabel();
-        lblUserRole = new javax.swing.JLabel();
         mainWorkArea = new javax.swing.JPanel();
         dashboardPanel = new javax.swing.JPanel();
         lblDashboardTitle = new javax.swing.JLabel();
@@ -94,39 +90,10 @@ public class RestaurantManagerPanel extends javax.swing.JPanel {
         btnDonationHistory = new javax.swing.JButton();
 
         setBackground(new java.awt.Color(245, 246, 241));
-
-        Header.setBackground(new java.awt.Color(27, 39, 51));
-
-        lblAppTitle.setFont(new java.awt.Font("SansSerif", 1, 20)); // NOI18N
-        lblAppTitle.setForeground(new java.awt.Color(255, 255, 255));
-        lblAppTitle.setText("Food Rescue Network");
-
-        lblUserRole.setFont(new java.awt.Font("SansSerif", 0, 14)); // NOI18N
-        lblUserRole.setForeground(new java.awt.Color(255, 255, 255));
-        lblUserRole.setText("Restaurant Manager");
-
-        javax.swing.GroupLayout HeaderLayout = new javax.swing.GroupLayout(Header);
-        Header.setLayout(HeaderLayout);
-        HeaderLayout.setHorizontalGroup(
-            HeaderLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(HeaderLayout.createSequentialGroup()
-                .addContainerGap()
-                .addComponent(lblAppTitle, javax.swing.GroupLayout.PREFERRED_SIZE, 231, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 711, Short.MAX_VALUE)
-                .addComponent(lblUserRole, javax.swing.GroupLayout.PREFERRED_SIZE, 146, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap())
-        );
-        HeaderLayout.setVerticalGroup(
-            HeaderLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(HeaderLayout.createSequentialGroup()
-                .addContainerGap()
-                .addGroup(HeaderLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(lblAppTitle, javax.swing.GroupLayout.PREFERRED_SIZE, 26, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(lblUserRole, javax.swing.GroupLayout.PREFERRED_SIZE, 32, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addContainerGap(42, Short.MAX_VALUE))
-        );
+        setPreferredSize(new java.awt.Dimension(1100, 620));
 
         mainWorkArea.setBackground(new java.awt.Color(245, 246, 241));
+        mainWorkArea.setPreferredSize(new java.awt.Dimension(1100, 620));
 
         lblDashboardTitle.setFont(new java.awt.Font("SansSerif", 1, 20)); // NOI18N
         lblDashboardTitle.setForeground(new java.awt.Color(27, 39, 51));
@@ -248,7 +215,7 @@ public class RestaurantManagerPanel extends javax.swing.JPanel {
                         .addComponent(pendingCard, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addGap(152, 152, 152)
                         .addComponent(totalDonationsCard, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 156, Short.MAX_VALUE)
                         .addComponent(collectedCard, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                     .addGroup(dashboardPanelLayout.createSequentialGroup()
                         .addGroup(dashboardPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -285,9 +252,8 @@ public class RestaurantManagerPanel extends javax.swing.JPanel {
         mainWorkAreaLayout.setVerticalGroup(
             mainWorkAreaLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, mainWorkAreaLayout.createSequentialGroup()
-                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                .addComponent(dashboardPanel, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(21, 21, 21))
+                .addGap(0, 0, Short.MAX_VALUE)
+                .addComponent(dashboardPanel, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
         );
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(this);
@@ -295,13 +261,11 @@ public class RestaurantManagerPanel extends javax.swing.JPanel {
         layout.setHorizontalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addComponent(mainWorkArea, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-            .addComponent(Header, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(layout.createSequentialGroup()
-                .addComponent(Header, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addGap(86, 86, 86)
                 .addComponent(mainWorkArea, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addContainerGap())
         );
@@ -321,12 +285,10 @@ public class RestaurantManagerPanel extends javax.swing.JPanel {
 
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
-    private javax.swing.JPanel Header;
     private javax.swing.JButton btnDonationHistory;
     private javax.swing.JButton btnNewDonation;
     private javax.swing.JPanel collectedCard;
     private javax.swing.JPanel dashboardPanel;
-    private javax.swing.JLabel lblAppTitle;
     private javax.swing.JLabel lblCollected;
     private javax.swing.JLabel lblCollectedAmount;
     private javax.swing.JLabel lblDashboardTitle;
@@ -334,7 +296,6 @@ public class RestaurantManagerPanel extends javax.swing.JPanel {
     private javax.swing.JLabel lblPendingAmount;
     private javax.swing.JLabel lblTotalDonations2;
     private javax.swing.JLabel lblTotalDonationsAmount;
-    private javax.swing.JLabel lblUserRole;
     private javax.swing.JPanel mainWorkArea;
     private javax.swing.JPanel pendingCard;
     private javax.swing.JPanel totalDonationsCard;

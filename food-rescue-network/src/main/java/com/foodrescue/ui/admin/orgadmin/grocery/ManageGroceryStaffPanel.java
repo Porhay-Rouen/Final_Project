@@ -41,9 +41,8 @@ public class ManageGroceryStaffPanel extends javax.swing.JPanel {
         
     }
 
-    ManageGroceryStaffPanel() {
-        throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
-    }
+
+ 
     
     private void loadStaff() {
         DefaultTableModel model = (DefaultTableModel) tblStaff.getModel();

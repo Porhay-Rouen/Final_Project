@@ -28,10 +28,13 @@ public class GroceryOrgAdminPanel extends javax.swing.JPanel {
         mainWorkArea.setLayout(cardLayout);
         mainWorkArea.removeAll();
                 
-        manageStaffPanel = new ManageGroceryStaffPanel();
+        manageStaffPanel = new ManageGroceryStaffPanel(context);
         
         mainWorkArea.add(dashboardPanel, "DASHBOARD");
         mainWorkArea.add(manageStaffPanel, "STAFF");
+        
+        cardLayout.show(mainWorkArea, "DASHBOARD");
+
         
         
         
@@ -50,9 +53,6 @@ public class GroceryOrgAdminPanel extends javax.swing.JPanel {
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
-        headerPanel = new javax.swing.JPanel();
-        lblSystemTitle = new javax.swing.JLabel();
-        lblRoleName = new javax.swing.JLabel();
         mainWorkArea = new javax.swing.JPanel();
         dashboardPanel = new javax.swing.JPanel();
         organizationInfoCard = new javax.swing.JPanel();
@@ -64,34 +64,6 @@ public class GroceryOrgAdminPanel extends javax.swing.JPanel {
         btnManageStaff = new javax.swing.JButton();
 
         setBackground(new java.awt.Color(245, 246, 241));
-
-        headerPanel.setBackground(new java.awt.Color(27, 39, 51));
-
-        lblSystemTitle.setFont(new java.awt.Font("SansSerif", 1, 20)); // NOI18N
-        lblSystemTitle.setForeground(new java.awt.Color(255, 255, 255));
-        lblSystemTitle.setText("Community Food Rescue");
-
-        lblRoleName.setFont(new java.awt.Font("SansSerif", 0, 14)); // NOI18N
-        lblRoleName.setForeground(new java.awt.Color(255, 255, 255));
-        lblRoleName.setText("Grocery Organization Admin");
-
-        javax.swing.GroupLayout headerPanelLayout = new javax.swing.GroupLayout(headerPanel);
-        headerPanel.setLayout(headerPanelLayout);
-        headerPanelLayout.setHorizontalGroup(
-            headerPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(headerPanelLayout.createSequentialGroup()
-                .addComponent(lblSystemTitle, javax.swing.GroupLayout.PREFERRED_SIZE, 261, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                .addComponent(lblRoleName))
-        );
-        headerPanelLayout.setVerticalGroup(
-            headerPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(headerPanelLayout.createSequentialGroup()
-                .addGroup(headerPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(lblRoleName, javax.swing.GroupLayout.PREFERRED_SIZE, 41, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(lblSystemTitle, javax.swing.GroupLayout.PREFERRED_SIZE, 41, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addGap(0, 39, Short.MAX_VALUE))
-        );
 
         mainWorkArea.setBackground(new java.awt.Color(245, 246, 241));
 
@@ -190,7 +162,7 @@ public class GroceryOrgAdminPanel extends javax.swing.JPanel {
                     .addComponent(staffCountCard, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                 .addComponent(btnManageStaff, javax.swing.GroupLayout.PREFERRED_SIZE, 57, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap(432, Short.MAX_VALUE))
+                .addContainerGap(352, Short.MAX_VALUE))
         );
 
         javax.swing.GroupLayout mainWorkAreaLayout = new javax.swing.GroupLayout(mainWorkArea);
@@ -208,14 +180,12 @@ public class GroceryOrgAdminPanel extends javax.swing.JPanel {
         this.setLayout(layout);
         layout.setHorizontalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addComponent(headerPanel, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
             .addComponent(mainWorkArea, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(layout.createSequentialGroup()
-                .addComponent(headerPanel, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addGap(88, 88, 88)
                 .addComponent(mainWorkArea, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
     }// </editor-fold>//GEN-END:initComponents
@@ -230,13 +200,10 @@ public class GroceryOrgAdminPanel extends javax.swing.JPanel {
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton btnManageStaff;
     private javax.swing.JPanel dashboardPanel;
-    private javax.swing.JPanel headerPanel;
     private javax.swing.JLabel lblOrganizationNameValue;
     private javax.swing.JLabel lblOrganizationTypeValue;
-    private javax.swing.JLabel lblRoleName;
     private javax.swing.JLabel lblStaffCount;
     private javax.swing.JLabel lblStaffCountValue;
-    private javax.swing.JLabel lblSystemTitle;
     private javax.swing.JPanel mainWorkArea;
     private javax.swing.JPanel organizationInfoCard;
     private javax.swing.JPanel staffCountCard;
