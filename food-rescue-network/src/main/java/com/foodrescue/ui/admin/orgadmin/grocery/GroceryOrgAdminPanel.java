@@ -28,7 +28,7 @@ public class GroceryOrgAdminPanel extends javax.swing.JPanel {
         mainWorkArea.setLayout(cardLayout);
         mainWorkArea.removeAll();
                 
-        manageStaffPanel = new ManageGroceryStaffPanel();
+        manageStaffPanel = new ManageGroceryStaffPanel(context);
         
         mainWorkArea.add(dashboardPanel, "DASHBOARD");
         mainWorkArea.add(manageStaffPanel, "STAFF");
