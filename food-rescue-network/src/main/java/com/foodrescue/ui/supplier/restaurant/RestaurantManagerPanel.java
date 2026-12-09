@@ -90,8 +90,10 @@ public class RestaurantManagerPanel extends javax.swing.JPanel {
         btnDonationHistory = new javax.swing.JButton();
 
         setBackground(new java.awt.Color(245, 246, 241));
+        setPreferredSize(new java.awt.Dimension(1100, 620));
 
         mainWorkArea.setBackground(new java.awt.Color(245, 246, 241));
+        mainWorkArea.setPreferredSize(new java.awt.Dimension(1100, 620));
 
         lblDashboardTitle.setFont(new java.awt.Font("SansSerif", 1, 20)); // NOI18N
         lblDashboardTitle.setForeground(new java.awt.Color(27, 39, 51));
@@ -250,7 +252,7 @@ public class RestaurantManagerPanel extends javax.swing.JPanel {
         mainWorkAreaLayout.setVerticalGroup(
             mainWorkAreaLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, mainWorkAreaLayout.createSequentialGroup()
-                .addGap(0, 6, Short.MAX_VALUE)
+                .addGap(0, 0, Short.MAX_VALUE)
                 .addComponent(dashboardPanel, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
         );
 
