@@ -39,6 +39,7 @@ public class MainFrame extends javax.swing.JFrame {
         btnLogout.addActionListener(e -> logout());
         setLocationRelativeTo(null);
         setSize(1100, 700);
+        setExtendedState(javax.swing.JFrame.MAXIMIZED_BOTH);   // open full screen
         pnlTopBar.setBackground(Theme.INK);
         lblWho.setFont(Theme.BODY);
         jLabel1.setFont(Theme.TITLE);
