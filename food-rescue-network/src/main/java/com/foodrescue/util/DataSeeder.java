@@ -87,6 +87,8 @@ public final class DataSeeder {
             }
         }
         
+        
+        
         // TEMP TEST - delete before committing
         var flow = new com.foodrescue.service.WorkflowService();
         var users = eco.getUserDirectory();
@@ -95,6 +97,20 @@ public final class DataSeeder {
         flow.acceptDonation(req, users.find("donation.coordinator").get());
         flow.assignPickup(req, bank.getAvailableVolunteers().get(0), users.find("delivery.coordinator").get());
         flow.startPickup(req, users.find("delivery.coordinator").get());
+        
+                // TEMP TEST - delete before committing
+        flow.submitFoodRequest(users.find("shelter.manager.a").get(), bank,
+                java.util.List.of(new com.foodrescue.model.request.RequestedItem("Rice", 40)));
+        flow.submitFoodRequest(users.find("shelter.manager.b").get(), bank,
+                java.util.List.of(new com.foodrescue.model.request.RequestedItem("Bread", 25)));
+        
+        // TEMP TEST - delete before committing
+        var d2 = flow.submitDonation(users.find("restaurant.manager").get(), bank,
+                java.util.List.of(new FoodItem("Salad", 8, "kg", days(5))));
+        flow.acceptDonation(d2, users.find("donation.coordinator").get());
+        var fr = flow.submitFoodRequest(users.find("shelter.manager.a").get(), bank,
+                java.util.List.of(new com.foodrescue.model.request.RequestedItem("Rice", 20)));
+        flow.allocate(fr, users.find("distribution.coordinator").get());
         return eco;
     }
 

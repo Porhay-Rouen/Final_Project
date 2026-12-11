@@ -5,6 +5,7 @@ import com.foodrescue.model.role.WorkAreaContext;
 import com.foodrescue.service.WorkflowService;
 import com.foodrescue.model.food.FoodItem;
 import com.foodrescue.model.request.RequestStatus;
+import java.awt.BorderLayout;
 /**
  *
  * @author porhay
@@ -27,6 +28,9 @@ public class DonationCoordinatorPanel extends javax.swing.JPanel {
         btnAccept.addActionListener(e -> decide(true));
         btnReject.addActionListener(e -> decide(false));
         loadDonations();
+        pnlReports.removeAll();
+        pnlReports.setLayout(new BorderLayout());
+        pnlReports.add(new com.foodrescue.ui.ReportsPanel(ctx.ecosystem()), BorderLayout.CENTER);
     }
     private void show(String card) {
         ((java.awt.CardLayout) cardsPanel.getLayout()).show(cardsPanel, card);
