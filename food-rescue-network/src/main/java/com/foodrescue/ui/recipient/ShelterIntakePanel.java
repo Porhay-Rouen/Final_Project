@@ -17,6 +17,7 @@ public class ShelterIntakePanel extends MenuShellPanel {
         addScreen("Incoming Deliveries", new IncomingDeliveriesPanel(context));
         addScreen("Delivery History", new DeliveryHistoryPanel(context));
         addScreen("Shelter Inventory", new ShelterInventoryPanel(context));
+        addScreen("Reports", new com.foodrescue.ui.ReportsPanel(context.ecosystem()));
         showScreen("Incoming Deliveries");
     }
 }
