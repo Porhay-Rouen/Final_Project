@@ -21,6 +21,7 @@ public class GroceryInventoryClerkPanel extends javax.swing.JPanel {
     private final WorkAreaContext context;
     private AddStockPanel addStockPanel;
     private RemoveStockPanel removeStockPanel;
+    private DonationPanel donationPanel;
 
     /**
      * Creates new form GroceryInventoryClerkPanel
@@ -40,6 +41,8 @@ public class GroceryInventoryClerkPanel extends javax.swing.JPanel {
         mainWorkArea.add(addStockPanel, "ADD_STOCK");
         removeStockPanel = new RemoveStockPanel(context);
         mainWorkArea.add(removeStockPanel, "REMOVE_STOCK");
+        donationPanel = new DonationPanel(context);
+        mainWorkArea.add(donationPanel, "DONATION");
         
         cardLayout.show(mainWorkArea, "DASHBOARD");
         
@@ -87,6 +90,7 @@ public class GroceryInventoryClerkPanel extends javax.swing.JPanel {
         btnAddStock = new javax.swing.JButton();
         btnRemoveStock = new javax.swing.JButton();
         btnRemoveExpired = new javax.swing.JButton();
+        btnDonateFood = new javax.swing.JButton();
 
         setBackground(new java.awt.Color(245, 246, 241));
 
@@ -136,6 +140,16 @@ public class GroceryInventoryClerkPanel extends javax.swing.JPanel {
             }
         });
 
+        btnDonateFood.setBackground(new java.awt.Color(47, 125, 91));
+        btnDonateFood.setFont(new java.awt.Font("SansSerif", 1, 14)); // NOI18N
+        btnDonateFood.setForeground(new java.awt.Color(255, 255, 255));
+        btnDonateFood.setText("Donate Food");
+        btnDonateFood.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnDonateFoodActionPerformed(evt);
+            }
+        });
+
         javax.swing.GroupLayout dashboardPanelLayout = new javax.swing.GroupLayout(dashboardPanel);
         dashboardPanel.setLayout(dashboardPanelLayout);
         dashboardPanelLayout.setHorizontalGroup(
@@ -150,6 +164,8 @@ public class GroceryInventoryClerkPanel extends javax.swing.JPanel {
                         .addComponent(btnRemoveStock, javax.swing.GroupLayout.PREFERRED_SIZE, 151, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addGap(18, 18, 18)
                         .addComponent(btnRemoveExpired, javax.swing.GroupLayout.PREFERRED_SIZE, 164, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGap(18, 18, 18)
+                        .addComponent(btnDonateFood, javax.swing.GroupLayout.PREFERRED_SIZE, 164, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addGap(0, 0, Short.MAX_VALUE)))
                 .addContainerGap())
         );
@@ -162,7 +178,8 @@ public class GroceryInventoryClerkPanel extends javax.swing.JPanel {
                 .addGroup(dashboardPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(btnAddStock, javax.swing.GroupLayout.PREFERRED_SIZE, 41, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(btnRemoveStock, javax.swing.GroupLayout.PREFERRED_SIZE, 41, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(btnRemoveExpired, javax.swing.GroupLayout.PREFERRED_SIZE, 41, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addComponent(btnRemoveExpired, javax.swing.GroupLayout.PREFERRED_SIZE, 41, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(btnDonateFood, javax.swing.GroupLayout.PREFERRED_SIZE, 41, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addContainerGap(89, Short.MAX_VALUE))
         );
 
@@ -218,9 +235,16 @@ public class GroceryInventoryClerkPanel extends javax.swing.JPanel {
         JOptionPane.showMessageDialog(this, removed.size() + " expired food batches removed.");
     }//GEN-LAST:event_btnRemoveExpiredActionPerformed
 
+    private void btnDonateFoodActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnDonateFoodActionPerformed
+        // TODO add your handling code here:
+        donationPanel.loadData();
+        cardLayout.show(mainWorkArea, "DONATION");
+    }//GEN-LAST:event_btnDonateFoodActionPerformed
+
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton btnAddStock;
+    private javax.swing.JButton btnDonateFood;
     private javax.swing.JButton btnRemoveExpired;
     private javax.swing.JButton btnRemoveStock;
     private javax.swing.JPanel dashboardPanel;
