@@ -15,6 +15,7 @@ public class ShelterManagerPanel extends MenuShellPanel {
         addScreen("New Food Request", new NewFoodRequestPanel(context));
         addScreen("My Requests", new MyRequestsPanel(context));
         addScreen("Food Transfers", new TransfersPanel(context));
+        addScreen("Reports", new com.foodrescue.ui.ReportsPanel(context.ecosystem()));
         showScreen("Dashboard");
     }
 }

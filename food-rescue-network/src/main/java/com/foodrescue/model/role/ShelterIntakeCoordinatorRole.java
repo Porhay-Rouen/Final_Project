@@ -1,10 +1,10 @@
 package com.foodrescue.model.role;
 
 import com.foodrescue.model.org.EnterpriseType;
-import com.foodrescue.ui.PlaceholderPanel;
+import com.foodrescue.ui.recipient.ShelterIntakePanel;
 import javax.swing.JPanel;
 
-/** Shelter Intake Coordinator. TODO(owner): replace PlaceholderPanel with the real work area panel. */
+/** Shelter Intake Coordinator. Its work area is built in ui.recipient. */
 public class ShelterIntakeCoordinatorRole extends Role {
     public ShelterIntakeCoordinatorRole() {
         super("Shelter Intake Coordinator", Role.Scope.ORGANIZATION, EnterpriseType.FOOD_RECIPIENT, false);
@@ -12,6 +12,6 @@ public class ShelterIntakeCoordinatorRole extends Role {
 
     @Override
     public JPanel createWorkArea(WorkAreaContext context) {
-        return new PlaceholderPanel(getName(), context);
+        return new ShelterIntakePanel(context);
     }
 }
