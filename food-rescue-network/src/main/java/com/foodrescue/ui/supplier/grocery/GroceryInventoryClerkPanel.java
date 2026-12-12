@@ -195,7 +195,7 @@ public class GroceryInventoryClerkPanel extends javax.swing.JPanel {
 
     private void btnAddStockActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnAddStockActionPerformed
         
-        cardLayout.show(mainWorkArea, "Add_STOCK");
+        cardLayout.show(mainWorkArea, "ADD_STOCK");
         
         
     }//GEN-LAST:event_btnAddStockActionPerformed

@@ -49,7 +49,7 @@ public class NewDonationPanel extends javax.swing.JPanel {
                     .ofPattern("MM/dd/uuuu")
                     .withResolverStyle(ResolverStyle.STRICT);
             
-            LocalDate expirationDate = LocalDate.parse(txtExpirationDate.getText().trim(), formatter);
+            LocalDate expirationDate = LocalDate.parse(txtExpirationDate.getText().trim(), formatter); 
             
             FoodItem item = new FoodItem(name, quantity, unit, expirationDate);
             
@@ -79,8 +79,7 @@ public class NewDonationPanel extends javax.swing.JPanel {
         cmbUnit.setSelectedIndex(0);
         txtNotes.setText("");
         
-        txtExpirationDate.setText("MM/DD/YYYY");
-        txtExpirationDate.setForeground(new java.awt.Color(153, 163, 170));
+        txtExpirationDate.setText("");
         
         
     }
@@ -88,6 +87,7 @@ public class NewDonationPanel extends javax.swing.JPanel {
     private void setupDatePlaceholder() {
         txtExpirationDate.setText("MM/DD/YYYY");
         txtExpirationDate.setForeground(new java.awt.Color(153, 163, 170));
+
         
         txtExpirationDate.addFocusListener(new java.awt.event.FocusAdapter() {
         @Override
@@ -130,8 +130,8 @@ public class NewDonationPanel extends javax.swing.JPanel {
         txtQuantity = new javax.swing.JTextField();
         jLabel4 = new javax.swing.JLabel();
         cmbUnit = new javax.swing.JComboBox<>();
-        txtExpirationDate = new javax.swing.JLabel();
-        jTextField1 = new javax.swing.JTextField();
+        lblExpirationDate = new javax.swing.JLabel();
+        txtExpirationDate = new javax.swing.JTextField();
         jLabel5 = new javax.swing.JLabel();
         txtNotes = new javax.swing.JTextField();
         btnSubmitDonation = new javax.swing.JButton();
@@ -167,10 +167,10 @@ public class NewDonationPanel extends javax.swing.JPanel {
 
         cmbUnit.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "lbs", "kg", "boxes", "containers", "items" }));
 
-        txtExpirationDate.setFont(new java.awt.Font("SansSerif", 0, 14)); // NOI18N
-        txtExpirationDate.setText("Expiration Date");
+        lblExpirationDate.setFont(new java.awt.Font("SansSerif", 0, 14)); // NOI18N
+        lblExpirationDate.setText("Expiration Date");
 
-        jTextField1.setFont(new java.awt.Font("SansSerif", 0, 14)); // NOI18N
+        txtExpirationDate.setFont(new java.awt.Font("SansSerif", 0, 14)); // NOI18N
 
         jLabel5.setFont(new java.awt.Font("SansSerif", 0, 14)); // NOI18N
         jLabel5.setText("Additional Notes");
@@ -216,10 +216,10 @@ public class NewDonationPanel extends javax.swing.JPanel {
                 .addContainerGap()
                 .addGroup(formPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addComponent(txtFoodName)
-                    .addComponent(jTextField1)
+                    .addComponent(txtExpirationDate)
                     .addGroup(formPanelLayout.createSequentialGroup()
                         .addGroup(formPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING, false)
-                            .addComponent(txtExpirationDate, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, 353, Short.MAX_VALUE)
+                            .addComponent(lblExpirationDate, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, 353, Short.MAX_VALUE)
                             .addComponent(txtQuantity, javax.swing.GroupLayout.Alignment.LEADING)
                             .addComponent(jLabel3, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
@@ -261,9 +261,9 @@ public class NewDonationPanel extends javax.swing.JPanel {
                     .addComponent(cmbUnit, javax.swing.GroupLayout.DEFAULT_SIZE, 38, Short.MAX_VALUE)
                     .addComponent(txtQuantity))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                .addComponent(txtExpirationDate, javax.swing.GroupLayout.PREFERRED_SIZE, 47, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addComponent(lblExpirationDate, javax.swing.GroupLayout.PREFERRED_SIZE, 47, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                .addComponent(jTextField1, javax.swing.GroupLayout.PREFERRED_SIZE, 52, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addComponent(txtExpirationDate, javax.swing.GroupLayout.PREFERRED_SIZE, 52, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                 .addComponent(jLabel5, javax.swing.GroupLayout.PREFERRED_SIZE, 51, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
@@ -301,9 +301,9 @@ public class NewDonationPanel extends javax.swing.JPanel {
 
     private void btnSubmitDonationActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnSubmitDonationActionPerformed
         // TODO add your handling code here:
-        JOptionPane.showMessageDialog(this, "Donation submitted successfully! ");
-        clearForm();
-        ((RestaurantManagerPanel) getParent().getParent()).showDashboard();
+        submitDonation();
+        
+
     }//GEN-LAST:event_btnSubmitDonationActionPerformed
 
     private void btnClearActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnClearActionPerformed
@@ -328,9 +328,9 @@ public class NewDonationPanel extends javax.swing.JPanel {
     private javax.swing.JLabel jLabel3;
     private javax.swing.JLabel jLabel4;
     private javax.swing.JLabel jLabel5;
-    private javax.swing.JTextField jTextField1;
+    private javax.swing.JLabel lblExpirationDate;
     private javax.swing.JLabel lblFormTitle;
-    private javax.swing.JLabel txtExpirationDate;
+    private javax.swing.JTextField txtExpirationDate;
     private javax.swing.JTextField txtFoodName;
     private javax.swing.JTextField txtNotes;
     private javax.swing.JTextField txtQuantity;
