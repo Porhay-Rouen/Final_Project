@@ -296,6 +296,7 @@ public class WorkflowService {
         }
     }
 
+    //
     /** Takes all requested food out of the inventory, or nothing at all when any line is short. */
     private static List<FoodItem> takeFromInventory(List<RequestedItem> requested, Inventory inventory) {
         Map<String, Integer> needed = new LinkedHashMap<>();
