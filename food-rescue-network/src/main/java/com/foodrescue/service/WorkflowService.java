@@ -50,10 +50,52 @@ public class WorkflowService {
     public DonationCollectionRequest submitDonation(User supplierUser, Organization foodBank, List<FoodItem> items) {
         requireEnterprise(supplierUser, EnterpriseType.FOOD_SUPPLIER);
         requireFoodBank(foodBank);
-        Donation donation = new Donation(supplierUser.getOrganization(), items);
-        DonationCollectionRequest request = new DonationCollectionRequest(supplierUser, foodBank, donation);
+
+        if (items == null || items.isEmpty()) {
+        throw new IllegalArgumentException("Please select food to donate.");
+        }
+
+        Inventory inventory = supplierUser.getOrganization().getInventory();
+        Map<String, Integer> needed = new LinkedHashMap<>();
+        Map<String, String> names = new LinkedHashMap<>();
+
+    for (FoodItem item : items) {
+        if (item == null || item.getQuantity() <= 0) {
+            throw new IllegalArgumentException("Invalid donation quantity.");
+        }
+
+        String key = item.getName().toLowerCase();
+        needed.merge(key, item.getQuantity(), Integer::sum);
+        names.put(key, item.getName());
+    }
+
+    for (Map.Entry<String, Integer> entry : needed.entrySet()) {
+        if (!inventory.hasStock(names.get(entry.getKey()), entry.getValue())) {
+            throw new InventoryException("Not enough " + names.get(entry.getKey()) + " in stock.");
+        }
+    }
+
+    List<FoodItem> removed = new ArrayList<>();
+
+    try {
+        for (Map.Entry<String, Integer> entry : needed.entrySet()) {
+            removed.addAll(inventory.remove(
+                    names.get(entry.getKey()), entry.getValue()));
+        }
+
+        Donation donation = new Donation(supplierUser.getOrganization(), removed);
+        DonationCollectionRequest request =
+                new DonationCollectionRequest(supplierUser, foodBank, donation);
+
         request.dispatch();
         return request;
+
+    } catch (RuntimeException e) {
+        inventory.addAll(removed);
+        throw e;
+    }
+
+        
     }
 
     public void acceptDonation(DonationCollectionRequest request, User coordinator) {
@@ -62,8 +104,12 @@ public class WorkflowService {
     }
 
     public void rejectDonation(DonationCollectionRequest request, User coordinator) {
-        require(coordinator, DonationCoordinatorRole.class, request.getReceiverOrg());
-        request.updateStatus(RequestStatus.REJECTED, coordinator);
+       require(coordinator, DonationCoordinatorRole.class, request.getReceiverOrg());
+       ensureCanMove(request, RequestStatus.REJECTED);
+       request.updateStatus(RequestStatus.REJECTED, coordinator);
+       
+        request.getSenderOrg().getInventory()
+            .addAll(copyOf(request.getDonation().getItems()));
     }
 
     // ---------- 2. Food collection ----------
