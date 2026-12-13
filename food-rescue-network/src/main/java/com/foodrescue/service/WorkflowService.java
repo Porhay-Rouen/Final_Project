@@ -55,6 +55,14 @@ public class WorkflowService {
         throw new IllegalArgumentException("Please select food to donate.");
         }
 
+        // Restaurants donate surplus food they type in, so they have no stock to check.
+        if (supplierUser.getOrganization().getType() == OrganizationType.RESTAURANT) {
+            DonationCollectionRequest direct = new DonationCollectionRequest(
+                    supplierUser, foodBank, new Donation(supplierUser.getOrganization(), items));
+            direct.dispatch();
+            return direct;
+        }
+
         Inventory inventory = supplierUser.getOrganization().getInventory();
         Map<String, Integer> needed = new LinkedHashMap<>();
         Map<String, String> names = new LinkedHashMap<>();
@@ -108,8 +116,11 @@ public class WorkflowService {
        ensureCanMove(request, RequestStatus.REJECTED);
        request.updateStatus(RequestStatus.REJECTED, coordinator);
        
-        request.getSenderOrg().getInventory()
-            .addAll(copyOf(request.getDonation().getItems()));
+        // Only grocery stock was taken out on submit, so only grocery stock is returned.
+        if (request.getSenderOrg().getType() == OrganizationType.GROCERY_STORE) {
+            request.getSenderOrg().getInventory()
+                    .addAll(copyOf(request.getDonation().getItems()));
+        }
     }
 
     // ---------- 2. Food collection ----------
@@ -285,6 +296,7 @@ public class WorkflowService {
         }
     }
 
+    //
     /** Takes all requested food out of the inventory, or nothing at all when any line is short. */
     private static List<FoodItem> takeFromInventory(List<RequestedItem> requested, Inventory inventory) {
         Map<String, Integer> needed = new LinkedHashMap<>();
